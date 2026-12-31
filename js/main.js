@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNameFit();
     initReveal();
     initSectionIcons();
-    initDownloadIcon();
+    initHoverIcons();
     handleRouting();
 
     const modal = document.getElementById('project-modal');
@@ -402,20 +402,36 @@ function inlineIcon(icon) {
     return true;
 }
 
-// La flecha de descarga baja mientras el cursor está encima. Al salir termina la vuelta, sin saltos
-function initDownloadIcon() {
+// Los íconos de la barra y el de descarga se mueven mientras el cursor está encima.
+// Al salir, cada trazo termina su vuelta y para, sin saltos
+function initHoverIcons() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    document.querySelectorAll('.btn-cv').forEach(button => {
-        const icon = button.querySelector('.icon');
+    document.querySelectorAll('.nav-link, .main-nav a, .btn-cv').forEach(link => {
+        const icon = link.querySelector('.icon');
         if (!icon || !inlineIcon(icon)) return;
+        const active = () => link.matches(':hover, :focus-visible');
+        let ending = false;
 
         const start = () => icon.classList.add('is-playing');
-        button.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); });
-        button.addEventListener('focus', () => { if (button.matches(':focus-visible')) start(); });
-        icon.addEventListener('animationiteration', () => {
-            if (!button.matches(':hover, :focus-visible')) icon.classList.remove('is-playing');
-        });
+        const stop = () => {
+            if (ending || active() || !icon.classList.contains('is-playing')) return;
+            ending = true;
+            const animations = icon.getAnimations({ subtree: true });
+            animations.forEach(({ effect }) => {
+                effect.updateTiming({ iterations: (effect.getComputedTiming().currentIteration || 0) + 1 });
+            });
+            Promise.allSettled(animations.map(a => a.finished)).then(() => {
+                ending = false;
+                icon.classList.remove('is-playing');
+                if (active()) requestAnimationFrame(start); // volvió antes de que terminara
+            });
+        };
+
+        link.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); });
+        link.addEventListener('focus', () => { if (link.matches(':focus-visible')) start(); });
+        link.addEventListener('pointerleave', stop);
+        link.addEventListener('blur', stop);
     });
 }
 

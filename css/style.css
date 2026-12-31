@@ -3089,7 +3089,9 @@ blockquote {
 /* ========== ÍCONOS DE TÍTULO ==========
    main.js pone .is-playing al aparecer la sección. Cada gesto empieza y termina
    en la posición normal del ícono, y se repite 2 o 3 veces. */
-.section-label .icon {
+.section-label .icon,
+.nav-link .icon,
+.main-nav .icon {
     overflow: visible;
 }
 
@@ -3175,6 +3177,11 @@ blockquote {
 @keyframes icon-dot {
     0%, 60%, 100% { transform: translateY(0); }
     30% { transform: translateY(-3px); }
+}
+
+/* en la barra se repiten mientras el cursor está encima */
+:is(.nav-link, .main-nav) .is-playing[data-icon] > * {
+    animation-iteration-count: infinite;
 }
 
 /* ========== BORDE DE LUZ ==========
