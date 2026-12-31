@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initNameFit();
     initReveal();
+    initSectionIcons();
+    initDownloadIcon();
     handleRouting();
 
     const modal = document.getElementById('project-modal');
@@ -387,6 +389,66 @@ function paintRim(el, [floatX, floatY, glow]) {
     el.style.setProperty('--tilt', `${tilt.toFixed(3)}deg`);
     el.style.setProperty('--lift', `${lift.toFixed(2)}px`);
     el.style.setProperty('--depth', `${depth.toFixed(0)}px`);
+}
+
+// Copia los trazos del símbolo dentro del ícono para poder mover cada uno
+function inlineIcon(icon) {
+    const use = icon.querySelector('use');
+    const symbol = use && document.querySelector(use.getAttribute('href'));
+    if (!symbol) return false;
+    icon.setAttribute('viewBox', symbol.getAttribute('viewBox'));
+    icon.dataset.icon = symbol.id.replace('icon-', '');
+    icon.replaceChildren(...[...symbol.children].map(shape => shape.cloneNode(true)));
+    return true;
+}
+
+// La flecha de descarga baja mientras el cursor está encima. Al salir termina la vuelta, sin saltos
+function initDownloadIcon() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    document.querySelectorAll('.btn-cv').forEach(button => {
+        const icon = button.querySelector('.icon');
+        if (!icon || !inlineIcon(icon)) return;
+
+        const start = () => icon.classList.add('is-playing');
+        button.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); });
+        button.addEventListener('focus', () => { if (button.matches(':focus-visible')) start(); });
+        icon.addEventListener('animationiteration', () => {
+            if (!button.matches(':hover, :focus-visible')) icon.classList.remove('is-playing');
+        });
+    });
+}
+
+// Anima el ícono del título cuando aparece su sección: unas pocas veces y para.
+// Se repite solo si la sección sale de la pantalla y vuelve a entrar.
+function initSectionIcons() {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ready = new WeakSet();
+
+    const play = (icon) => {
+        if (!ready.has(icon)) return;
+        ready.delete(icon);
+        icon.classList.add('is-playing');
+        const running = icon.getAnimations({ subtree: true }).map(a => a.finished);
+        Promise.allSettled(running).then(() => icon.classList.remove('is-playing'));
+    };
+
+    // no cuenta como visible hasta pasar la barra inferior de idioma y modo
+    const enter = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) play(e.target); });
+    }, { rootMargin: '0px 0px -15% 0px', threshold: 1 });
+    const leave = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (!e.isIntersecting) ready.add(e.target); });
+    });
+
+    document.querySelectorAll('.section-label .icon').forEach(icon => {
+        if (!inlineIcon(icon)) return;
+        ready.add(icon);
+        enter.observe(icon);
+        leave.observe(icon);
+    });
 }
 
 // Une el vidrio de las barras en una sola lámina mientras están quietas y juntas

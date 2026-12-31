@@ -1195,7 +1195,8 @@ button {
     backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid var(--border);
     /* el cristal se extiende a los bordes de la columna */
-    padding: 20px var(--filter-glass-right) 16px var(--filter-glass-left);
+    /* mismo aire arriba y abajo que "Download resume" en el menú */
+    padding: 12px var(--filter-glass-right) 12px var(--filter-glass-left);
     margin: 0 calc(-1 * var(--filter-glass-right)) 8px calc(-1 * var(--filter-glass-left));
     box-shadow: var(--glass-edge);
 }
@@ -1957,9 +1958,6 @@ button {
         font-size: 18px;
     }
 
-    .project-filter-sticky {
-        padding-top: 32px; /* alinea con .section-label en desktop */
-    }
 }
 
 @media (max-width: 768px) {
@@ -2036,7 +2034,6 @@ body {
     .project-filter-sticky {
         top: calc(var(--section-sticky-top) + var(--section-label-h));
         z-index: 4;
-        padding-top: 12px;
     }
 
     .hsticky {
@@ -3086,6 +3083,97 @@ blockquote {
     background: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+}
+
+/* ========== ÍCONOS DE TÍTULO ==========
+   main.js pone .is-playing al aparecer la sección. Cada gesto empieza y termina
+   en la posición normal del ícono, y se repite 2 o 3 veces. */
+.section-label .icon {
+    overflow: visible;
+}
+
+/* café: sube el vapor */
+.is-playing[data-icon="coffee"] :nth-child(1),
+.is-playing[data-icon="coffee"] :nth-child(2),
+.is-playing[data-icon="coffee"] :nth-child(4) {
+    animation: icon-steam 1.2s ease-in-out 3;
+}
+
+.is-playing[data-icon="coffee"] :nth-child(1) { animation-delay: 0.15s; }
+.is-playing[data-icon="coffee"] :nth-child(2) { animation-delay: 0.3s; }
+
+@keyframes icon-steam {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    45% { transform: translateY(-3px); opacity: 0; }
+    46% { transform: translateY(2px); opacity: 0; }
+}
+
+/* carpetas: se separan y vuelven */
+.is-playing[data-icon="folders"] :nth-child(1) { animation: icon-folder-front 1.3s ease-in-out 2; }
+.is-playing[data-icon="folders"] :nth-child(2) { animation: icon-folder-back 1.3s ease-in-out 2; }
+
+@keyframes icon-folder-front {
+    0%, 100% { transform: translate(0, 0); }
+    45% { transform: translate(1.5px, -2px); }
+}
+
+@keyframes icon-folder-back {
+    0%, 100% { transform: translate(0, 0); }
+    45% { transform: translate(-1.5px, 1.5px); }
+}
+
+/* monitor: se dibuja el check */
+.is-playing[data-icon="monitor-check"] :nth-child(1) {
+    stroke-dasharray: 9 20;
+    animation: icon-check 1.3s ease-in-out 3;
+}
+
+@keyframes icon-check {
+    0%, 70%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    20% { stroke-dashoffset: 0; opacity: 0; }
+    21% { stroke-dashoffset: 9; opacity: 0; }
+    28% { stroke-dashoffset: 8.5; opacity: 1; }
+}
+
+/* libro: se escriben las líneas, de izquierda a derecha */
+.is-playing[data-icon="book-open-text"] :is(:nth-child(2), :nth-child(3), :nth-child(5), :nth-child(6)) {
+    stroke-dasharray: 2.1 10;
+    animation: icon-line 1.3s ease-in-out 3;
+}
+
+.is-playing[data-icon="book-open-text"] :nth-child(5) { animation-delay: 0.12s; }
+.is-playing[data-icon="book-open-text"] :nth-child(3) { animation-delay: 0.24s; }
+.is-playing[data-icon="book-open-text"] :nth-child(2) { animation-delay: 0.36s; }
+
+@keyframes icon-line {
+    0%, 60%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    20% { stroke-dashoffset: 0; opacity: 0; }
+    21% { stroke-dashoffset: 2.1; opacity: 0; }
+    30% { stroke-dashoffset: 1.9; opacity: 1; }
+}
+
+/* mensaje: los puntos saltan como si alguien escribiera */
+.is-playing[data-icon="message-circle-more"] :nth-child(n + 2) {
+    animation: icon-dot 1.1s ease-in-out 3;
+}
+
+.is-playing[data-icon="message-circle-more"] :nth-child(3) { animation-delay: 0.14s; }
+.is-playing[data-icon="message-circle-more"] :nth-child(4) { animation-delay: 0.28s; }
+
+/* CV: la flecha baja y vuelve a entrar desde arriba; el documento queda quieto */
+.is-playing[data-icon="file-down"] :nth-child(n + 3) {
+    animation: icon-download 1.1s ease-in-out infinite;
+}
+
+@keyframes icon-download {
+    0%, 75%, 100% { transform: translateY(0); opacity: 1; }
+    35% { transform: translateY(3px); opacity: 0; }
+    36% { transform: translateY(-4px); opacity: 0; }
+}
+
+@keyframes icon-dot {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-3px); }
 }
 
 /* ========== BORDE DE LUZ ==========

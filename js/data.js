@@ -8,7 +8,7 @@ const DB_ES = {
             challenge: "La falta de visibilidad en terreno de las custodias físicas de camiones que impedía conocer el estado real de los servicios, limitando la respuesta ante <b>sucesos en ruta</b> y generando una ceguera informativa que impactaba directamente en la facturación y seguridad.",
             description: "Desarrollamos una experiencia <b>End-to-End</b> proactiva integrada a la consola de monitoreo, donde el sistema sugiere e inicia acciones automáticamente para garantizar la trazabilidad total mediante una interfaz de alta eficiencia y con soporte sin conexión.",
             details: {
-                role: "Senior Product / Motion Designer",
+                role: "Product Designer",
                 client: "Detecta Security / Centaurus 2.0",
                 pillar: "Visibilidad y Eficiencia Operativa",
                 platform: "App Mobile (Android)",
@@ -86,7 +86,7 @@ const DB_ES = {
             "challenge": "Garantizar el cumplimiento del compromiso de reporte cada 25 minutos y eliminar la brecha de información que permitía que los clientes detectaran incidentes antes que el equipo interno.",
             "description": "Rediseño integral del centro de control operativo. Transformamos un ecosistema fragmentado (WhatsApp/Excel) en una plataforma unificada que integra telemetría, comunicaciones VoIP y protocolos de emergencia automatizados.",
             "details": {
-                "role": "Lead Product Designer",
+                "role": "Product Designer",
                 "client": "Detecta Security",
                 "pillar": "Impacto en el negocio y confiabilidad operativa",
                 "platform": "Web (Desktop-First)",
@@ -160,7 +160,7 @@ const DB_ES = {
             challenge: "La fragmentación de datos causada por múltiples proveedores de GPS obligaba a los clientes a monitorear hasta <b>300 cuentas espejo independientes</b>. Esta dispersión generaba una ceguera operativa crítica, donde la detección de un incidente ocurría cuando la recuperación del activo ya era irreversible.",
             description: "Diseñamos una <b>plataforma de centralización</b> que unifica las APIs de los distintos proveedores GPS de cada cliente en una sola interfaz proactiva. El sistema transforma la vigilancia manual en una gestión por excepción, utilizando algoritmos visuales y alertas sonoras para garantizar una respuesta inmediata ante riesgos en ruta.",
             details: {
-                role: "Lead Product Designer",
+                role: "Product Designer",
                 client: "Detecta Security",
                 pillar: "Interoperabilidad y Eficiencia Operativa",
                 platform: "Web (Desktop-First)",
@@ -228,7 +228,7 @@ const DB_EN = {
             challenge: "With no visibility into the security escorts protecting trucks on the road, nobody knew the real status of each service. This limited the response to <b>incidents en route</b> and created blind spots that directly affected billing and security.",
             description: "We developed a proactive <b>End-to-End</b> experience integrated into the monitoring console, where the system automatically suggests and initiates actions to ensure total traceability through a high-efficiency interface with offline support.",
             details: {
-                role: "Senior Product / Motion Designer",
+                role: "Product Designer",
                 client: "Detecta Security / Centaurus 2.0",
                 pillar: "Visibility and Operational Efficiency",
                 platform: "Mobile App (Android)",
@@ -306,7 +306,7 @@ const DB_EN = {
             "challenge": "Ensuring compliance with the 25-minute reporting commitment and eliminating the information gap that allowed clients to detect incidents before the internal team.",
             "description": "End-to-end redesign of the operational control center. We transformed a fragmented ecosystem (WhatsApp/Excel) into a unified platform integrating telemetry, VoIP communications, and automated emergency protocols.",
             "details": {
-                "role": "Lead Product Designer",
+                "role": "Product Designer",
                 "client": "Detecta Security",
                 "pillar": "Business Impact & Operational Reliability",
                 "platform": "Web (Desktop-First)",
@@ -380,7 +380,7 @@ const DB_EN = {
             challenge: "Data fragmentation caused by multiple GPS providers forced clients to monitor up to <b>300 independent mirror accounts</b>. This dispersion created critical operational blind spots: by the time an incident was detected, it was too late to recover the cargo.",
             description: "We designed a <b>centralized platform</b> that unifies each client's GPS provider APIs into a single proactive interface, regardless of which provider they use. The system transforms manual surveillance into exception-based management, using visual algorithms and audio alerts to guarantee an immediate response to route risks.",
             details: {
-                role: "Lead Product Designer",
+                role: "Product Designer",
                 client: "Detecta Security",
                 pillar: "Interoperability & Operational Efficiency",
                 platform: "Web (Desktop-First)",
