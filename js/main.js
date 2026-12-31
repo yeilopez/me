@@ -46,6 +46,8 @@ function initNameFit() {
     };
 
     fit();
+    // El ancho cambia cuando termina de cargar la tipografía: volver a medir
+    document.fonts?.addEventListener('loadingdone', fit);
     window.addEventListener('resize', fit);
     if (typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(fit).observe(topBar);
