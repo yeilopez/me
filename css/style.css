@@ -2825,7 +2825,8 @@ blockquote {
     height: 100%;
     background: #E3EAED;
     position: absolute;
-    top: 24px;
+    /* Centro del punto: 26px de margen + la mitad de sus 12px */
+    top: 32px;
     left: 14px;
 }
 

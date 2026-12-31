@@ -527,7 +527,8 @@ function initSkillsMarquee() {
     addSkillsArrow(strip, 'is-next', es ? 'Más habilidades' : 'More skills', 1);
 }
 
-let skillsPending = 0; // píxeles que faltan por recorrer tras pulsar las flechas
+const SKILLS_MOVE_MS = 1100;
+let skillsMoves = []; // un movimiento por clic; si se pulsa seguido, se suman sin cortes
 let skillsFrame = null;
 
 function addSkillsArrow(strip, className, label, direction) {
@@ -537,29 +538,61 @@ function addSkillsArrow(strip, className, label, direction) {
     button.setAttribute('aria-label', label);
     button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg>';
     button.addEventListener('click', () => {
-        const step = Math.min(strip.clientWidth * 0.5, 480);
-        // al cambiar de sentido se descarta lo que quedaba del otro lado
-        skillsPending = (skillsPending * direction > 0 ? skillsPending : 0) + direction * step;
-        if (!skillsFrame) skillsFrame = requestAnimationFrame(() => moveSkills(strip));
+        skillsMoves.push({ distance: skillsStep(strip, direction), start: performance.now(), progress: 0 });
+        if (!skillsFrame) skillsFrame = requestAnimationFrame(now => moveSkills(strip, now));
     });
     strip.append(button);
 }
 
+// Distancia para que la última habilidad visible pase a la otra punta
+function skillsStep(strip, direction) {
+    const { left: origin, width } = strip.getBoundingClientRect(); // el panel no siempre empieza en 0
+    const inset = Math.max(width * 0.08, 76); // libra el difuminado del borde y la flecha
+    const start = inset;
+    const end = width - inset;
+
+    const list = strip.querySelector('.skills-cloud');
+    const loop = list.offsetWidth;
+    // se mide donde va a quedar la cinta, no donde está a mitad de un movimiento
+    const total = skillsMoves.reduce((sum, m) => sum + m.distance * (1 - m.progress), 0);
+    const pending = ((total % loop) + loop) % loop; // varias vueltas acumuladas equivalen a una
+    const pills = [0, 1, 2, 3].flatMap(turn => [...list.children].map(pill => {
+        const box = pill.getBoundingClientRect();
+        const left = box.left - origin - pending + turn * loop;
+        return { left, right: left + box.width };
+    })).sort((a, b) => a.left - b.left);
+
+    if (direction > 0) {
+        const next = pills.filter(p => p.left > start + 1);
+        return (next.filter(p => p.left < end).pop() || next[0]).left - start;
+    }
+    const previous = pills.filter(p => p.right < end - 1);
+    return (previous.find(p => p.right > start) || previous.pop()).right - end;
+}
+
 // Adelanta o atrasa la misma animación de la cinta, así nunca llega a un final
-function moveSkills(strip) {
-    const lists = [...strip.querySelectorAll('.skills-cloud')];
-    const delta = Math.abs(skillsPending) < 1 ? skillsPending : skillsPending * 0.12;
-    skillsPending -= delta;
-
-    lists.forEach(list => {
-        const animation = list.getAnimations()[0];
-        if (!animation) return;
-        const duration = animation.effect.getTiming().duration;
-        const time = animation.currentTime + delta / list.offsetWidth * duration;
-        animation.currentTime = ((time % duration) + duration) % duration;
+function moveSkills(strip, now) {
+    let delta = 0;
+    skillsMoves.forEach(move => {
+        const time = Math.min(Math.max((now - move.start) / SKILLS_MOVE_MS, 0), 1);
+        const progress = 0.5 - Math.cos(Math.PI * time) / 2; // arranca y frena suave
+        delta += move.distance * (progress - move.progress);
+        move.progress = progress;
     });
+    skillsMoves = skillsMoves.filter(move => move.progress < 1);
 
-    skillsFrame = skillsPending ? requestAnimationFrame(() => moveSkills(strip)) : null;
+    // las dos copias comparten el mismo tiempo: si una diera la vuelta antes, se vería un hueco
+    const lists = [...strip.querySelectorAll('.skills-cloud')];
+    const animations = lists.map(list => list.getAnimations()[0]).filter(Boolean);
+    if (animations.length) {
+        const duration = animations[0].effect.getTiming().duration;
+        const time = animations[0].currentTime + delta / lists[0].offsetWidth * duration;
+        animations.forEach(animation => {
+            animation.currentTime = ((time % duration) + duration) % duration;
+        });
+    }
+
+    skillsFrame = skillsMoves.length ? requestAnimationFrame(next => moveSkills(strip, next)) : null;
 }
 
 function initProjectFilter() {
