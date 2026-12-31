@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initLangHint();
     initTypewriter();
     initSkillsMarquee();
+    initRimLight();
+    initGlassSheet();
     initProjectFilter();
     initScrollNav();
     initMobileMenu();
@@ -33,14 +35,9 @@ function initNameFit() {
     const fit = () => {
         words.forEach(w => w.classList.remove('is-hidden'));
 
-        const avatar = topBar.querySelector('.img-profile-wrap');
-        const styles = getComputedStyle(topBar);
-        const gap = parseFloat(styles.gap) || 28;
-        const avail = topBar.clientWidth - (avatar ? avatar.offsetWidth : 0) - gap - 4;
-
         // Quita LOPEZ, luego BEDOYA… dejando al menos la primera palabra
         for (let i = words.length - 1; i >= 1; i--) {
-            if (name.scrollWidth <= avail) break;
+            if (name.scrollWidth <= name.clientWidth + 1) break;
             words[i].classList.add('is-hidden');
         }
     };
@@ -48,6 +45,9 @@ function initNameFit() {
     fit();
     // El ancho cambia cuando termina de cargar la tipografía: volver a medir
     document.fonts?.addEventListener('loadingdone', fit);
+    // Safari no siempre lanza ese evento: se pide la tipografía del nombre y se mide al tenerla
+    document.fonts?.load(`700 1em "EB Garamond"`, name.textContent).then(fit, () => {});
+    document.fonts?.ready.then(fit);
     window.addEventListener('resize', fit);
     if (typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(fit).observe(topBar);
@@ -197,11 +197,11 @@ const TRANSLATIONS = {
             "uso la IA para clarificar datos y agilizar entregas en producción.",
             "me baso en métricas que validan cada decisión.",
             "mantengo la flexibilidad para iterar y ajustar el rumbo.",
-            "diseño micro-interacciones que elevan la experiencia."
+            "diseño microinteracciones que elevan la experiencia."
         ],
         categories: {
             product: 'UX / UI / Producto',
-            animation: 'Gráfico y animaciones',
+            animation: 'Diseño gráfico y animación',
             all: 'Todos'
         },
         ui: {
@@ -222,14 +222,14 @@ const TRANSLATIONS = {
         typewriter: [
             "I apply a holistic vision, from strategy to code.",
             "I design directly in code, so prototypes match the final product.",
-            "I use AI to clarify data and accelerate production deliveries.",
+            "I use AI to make sense of data and ship faster.",
             "I rely on metrics that validate every decision.",
             "I maintain the flexibility to iterate and adjust course.",
-            "I design micro-interactions that elevate the experience."
+            "I design microinteractions that elevate the experience."
         ],
         categories: {
             product: 'UX / UI / Product',
-            animation: 'Graphic & animation',
+            animation: 'Graphic & motion design',
             all: 'All'
         },
         ui: {
@@ -301,6 +301,155 @@ function initTypewriter() {
 }
 
 /** Duplica la lista de habilidades para que la cinta (CSS) se repita sin cortes */
+// El lado contrario al cursor se enciende y se levanta, con un muelle suave
+const RIM_TARGETS = '.btn-cv, .btn-primary, .social a, .filter-tab:not(.active), .project-card, .project-card-btn, .close-x, .skills-arrow, .modal-next-project-card';
+const RIM_SPEED = 9; // más alto = más rápido
+const rimStates = new Map();
+let rimFrame = null;
+let rimTime = 0;
+
+function initRimLight() {
+    document.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch') return;
+        let el = event.target.closest?.(RIM_TARGETS);
+        while (el) {
+            const box = el.getBoundingClientRect();
+            const x = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1);
+            const y = Math.min(Math.max((event.clientY - box.top) / box.height, 0), 1);
+            let state = rimStates.get(el);
+            if (!state) {
+                state = { now: [0, 0, 0], speed: [0, 0, 0], goal: [0, 0, 0] }; // x, y, brillo
+                rimStates.set(el, state);
+                // la entrada de las tarjetas ya terminó: su transición lenta no debe frenar la inclinación
+                if (el.classList.contains('is-visible')) el.classList.remove('reveal', 'is-visible');
+                el.classList.add('is-lit');
+            }
+            state.goal = [1 - 2 * x, 1 - 2 * y, 1];
+            el = el.parentElement?.closest(RIM_TARGETS); // un botón dentro de una tarjeta
+        }
+        wakeRim();
+    }, { passive: true });
+    document.addEventListener('pointerout', wakeRim, { passive: true });
+}
+
+function wakeRim() {
+    if (rimFrame || !rimStates.size) return;
+    rimTime = performance.now();
+    rimFrame = requestAnimationFrame(stepRim);
+}
+
+function stepRim(time) {
+    const seconds = Math.min(Math.max(time - rimTime, 0), 32) / 1000;
+    rimTime = time;
+    let moving = false;
+
+    rimStates.forEach((state, el) => {
+        const hovered = el.isConnected && el.matches(RIM_TARGETS) && el.matches(':hover');
+        if (!hovered) state.goal = [0, 0, 0];
+
+        let settled = true;
+        state.now.forEach((value, i) => {
+            // muelle sin rebote: arranca y frena de forma gradual
+            state.speed[i] += (RIM_SPEED ** 2 * (state.goal[i] - value) - 2 * RIM_SPEED * state.speed[i]) * seconds;
+            state.now[i] += state.speed[i] * seconds;
+            if (Math.abs(state.goal[i] - state.now[i]) > 0.002 || Math.abs(state.speed[i]) > 0.01) settled = false;
+        });
+
+        if (settled && !hovered) {
+            el.classList.remove('is-lit');
+            ['--float-x', '--float-y', '--glow', '--tilt', '--lift', '--depth'].forEach(name => el.style.removeProperty(name));
+            rimStates.delete(el);
+            return;
+        }
+        paintRim(el, state.now);
+        if (!settled) moving = true;
+    });
+
+    rimFrame = moving ? requestAnimationFrame(stepRim) : null;
+}
+
+function paintRim(el, [floatX, floatY, glow]) {
+    // cuanto más grande, menos grados: así todos se levantan de forma parecida
+    const width = el.offsetWidth;
+    const height = el.offsetHeight;
+    const side = Math.max(width, height, 1);
+    const depth = Math.max(side * 2.2, 260);
+    const reach = Math.hypot(floatX, floatY); // 0 en el centro, 1 en un borde
+    const tilt = Math.min(3200 / side, 11) * reach;
+    const angle = tilt * Math.PI / 180;
+    // sube el conjunto para que el punto bajo el cursor no se hunda ni se escape
+    const sink = reach ? Math.sin(angle) * (floatX ** 2 * width + floatY ** 2 * height) / (2 * reach) : 0;
+    const lift = sink + depth * (1 - Math.cos(angle) + 0.025 * Math.min(reach, 1));
+
+    el.style.setProperty('--float-x', floatX.toFixed(3));
+    el.style.setProperty('--float-y', floatY.toFixed(3));
+    el.style.setProperty('--glow', Math.min(Math.max(glow, 0), 1).toFixed(3));
+    el.style.setProperty('--tilt', `${tilt.toFixed(3)}deg`);
+    el.style.setProperty('--lift', `${lift.toFixed(2)}px`);
+    el.style.setProperty('--depth', `${depth.toFixed(0)}px`);
+}
+
+// Une el vidrio de las barras en una sola lámina mientras están quietas y juntas
+function initGlassSheet() {
+    if (!window.CSS?.supports('clip-path', "path('M0 0H1V1H0Z')")) return;
+
+    const sheet = document.createElement('div');
+    sheet.className = 'glass-sheet';
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.append(sheet);
+
+    const fixedBars = document.querySelectorAll('.header-compact-inner, .nav-menu');
+    const stickyBars = document.querySelectorAll('.section-label, .project-filter-sticky');
+    // desde 1200px el título va en su propia columna y no lleva vidrio
+    const labelsInColumn = window.matchMedia('(min-width: 1200px)');
+    const EARLY = 160; // se separan antes de que una barra empiece a pasar bajo otra
+    let shape = '';
+    let frame = null;
+    let until = 0;
+
+    const draw = () => {
+        let merged = true;
+        let next = '';
+        const add = ({ left, top, right, bottom }) => { next += `M${left} ${top}H${right}V${bottom}H${left}Z`; };
+
+        fixedBars.forEach(bar => {
+            const box = bar.getBoundingClientRect();
+            if (box.width && box.bottom > 0 && box.top < window.innerHeight) add(box);
+        });
+        stickyBars.forEach(bar => {
+            const holder = bar.closest('.hsticky') || bar;
+            const box = bar.getBoundingClientRect();
+            const limit = parseFloat(getComputedStyle(holder).top) || 0;
+            const stuck = Math.abs(box.top - limit) < 1;
+            const leaving = box.bottom > 0 && box.top < limit - 1;
+            const aboutToLeave = stuck && holder.parentElement.getBoundingClientRect().bottom - box.bottom < EARLY;
+            if (leaving || aboutToLeave) merged = false;
+
+            const hasGlass = !(labelsInColumn.matches && bar.classList.contains('section-label'));
+            bar.classList.toggle('is-stuck', stuck && hasGlass);
+            if (stuck && hasGlass) add(box);
+        });
+
+        merged = merged && next !== '';
+        if (merged && next !== shape) {
+            shape = next;
+            sheet.style.clipPath = `path('${next}')`;
+        }
+        document.body.classList.toggle('is-merged', merged);
+        frame = performance.now() < until ? requestAnimationFrame(draw) : null;
+    };
+    // sigue un momento más: la cabecera entra y sale con una transición
+    const follow = () => {
+        until = performance.now() + 600;
+        if (!frame) frame = requestAnimationFrame(draw);
+    };
+
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('resize', follow);
+    new ResizeObserver(follow).observe(document.body);
+    follow();
+}
+
 function initSkillsMarquee() {
     const list = document.querySelector('.skills-cloud');
     if (!list) return;
@@ -308,7 +457,47 @@ function initSkillsMarquee() {
     const copy = list.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     list.after(copy);
-    list.closest('.skills-strip').classList.add('is-moving');
+    const strip = list.closest('.skills-strip');
+    strip.classList.add('is-moving');
+
+    const es = document.documentElement.lang.startsWith('es');
+    addSkillsArrow(strip, 'is-prev', es ? 'Habilidades anteriores' : 'Previous skills', -1);
+    addSkillsArrow(strip, 'is-next', es ? 'Más habilidades' : 'More skills', 1);
+}
+
+let skillsPending = 0; // píxeles que faltan por recorrer tras pulsar las flechas
+let skillsFrame = null;
+
+function addSkillsArrow(strip, className, label, direction) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `skills-arrow ${className}`;
+    button.setAttribute('aria-label', label);
+    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg>';
+    button.addEventListener('click', () => {
+        const step = Math.min(strip.clientWidth * 0.5, 480);
+        // al cambiar de sentido se descarta lo que quedaba del otro lado
+        skillsPending = (skillsPending * direction > 0 ? skillsPending : 0) + direction * step;
+        if (!skillsFrame) skillsFrame = requestAnimationFrame(() => moveSkills(strip));
+    });
+    strip.append(button);
+}
+
+// Adelanta o atrasa la misma animación de la cinta, así nunca llega a un final
+function moveSkills(strip) {
+    const lists = [...strip.querySelectorAll('.skills-cloud')];
+    const delta = Math.abs(skillsPending) < 1 ? skillsPending : skillsPending * 0.12;
+    skillsPending -= delta;
+
+    lists.forEach(list => {
+        const animation = list.getAnimations()[0];
+        if (!animation) return;
+        const duration = animation.effect.getTiming().duration;
+        const time = animation.currentTime + delta / list.offsetWidth * duration;
+        animation.currentTime = ((time % duration) + duration) % duration;
+    });
+
+    skillsFrame = skillsPending ? requestAnimationFrame(() => moveSkills(strip)) : null;
 }
 
 function initProjectFilter() {

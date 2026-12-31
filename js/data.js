@@ -3,7 +3,7 @@ const DB_ES = {
         {
             id: "centaurus",
             title: "App Centaurus 2.0",
-            tags: ["Logística de Seguridad", "Eficiencia Operativa", "Animaciones", "App para celulares", "Figma"],
+            tags: ["Seguridad logística", "Eficiencia Operativa", "Animaciones", "App para celulares", "Figma"],
             image: "projects/app-centaurus/hero.webp",
             challenge: "La falta de visibilidad en terreno de las custodias físicas de camiones que impedía conocer el estado real de los servicios, limitando la respuesta ante <b>sucesos en ruta</b> y generando una ceguera informativa que impactaba directamente en la facturación y seguridad.",
             description: "Desarrollamos una experiencia <b>End-to-End</b> proactiva integrada a la consola de monitoreo, donde el sistema sugiere e inicia acciones automáticamente para garantizar la trazabilidad total mediante una interfaz de alta eficiencia y con soporte sin conexión.",
@@ -48,7 +48,7 @@ const DB_ES = {
                     title: "Proactividad: Push Automation y Comandos de Voz",
                     description: "Un asistente pasivo que prioriza la seguridad y la respuesta rápida.",
                     image: "projects/app-centaurus/sc-5.webp",
-                    detail: "Implementamos un motor de reglas que activa <b>notificaciones Push proactivas</b>: si el custodio no responde, el sistema actúa automáticamente. Además, integramos comandos de voz para una operación <b>hands-free</b>, permitiendo reportar hitos críticos sin desviar la vista del camino, minimizando riesgos de accidentes y optimizando la atención en ruta."
+                    detail: "Implementamos un motor de reglas que activa <b>notificaciones Push proactivas</b>: si el custodio no responde, el sistema actúa automáticamente. Además, integramos comandos de voz para una operación <b>manos libres</b>, permitiendo reportar hitos críticos sin desviar la vista del camino, minimizando riesgos de accidentes y optimizando la atención en ruta."
                 },
                 {
                     title: "Feedback Visual: Microinteracciones",
@@ -81,16 +81,16 @@ const DB_ES = {
         {
             "id": "detecta-monitoring-console",
             "title": "Consola de Monitoreo",
-            "tags": ["Control Tower", "SLA Strategy", "Product Strategy", "Crisis Management"],
+            "tags": ["Torre de control", "Estrategia de SLA", "Estrategia de producto", "Gestión de crisis"],
             "image": "projects/monitoring/hero.webp",
             "challenge": "Garantizar el cumplimiento del compromiso de reporte cada 25 minutos y eliminar la brecha de información que permitía que los clientes detectaran incidentes antes que el equipo interno.",
             "description": "Rediseño integral del centro de control operativo. Transformamos un ecosistema fragmentado (WhatsApp/Excel) en una plataforma unificada que integra telemetría, comunicaciones VoIP y protocolos de emergencia automatizados.",
             "details": {
                 "role": "Lead Product Designer",
                 "client": "Detecta Security",
-                "pillar": "Business Impact & Operational Reliability",
+                "pillar": "Impacto en el negocio y confiabilidad operativa",
                 "platform": "Web (Desktop-First)",
-                "focus": "SaaS / Control Tower / Emergency Response"
+                "focus": "SaaS / Torre de control / Respuesta ante emergencias"
             },
             "sections": [
                 {
@@ -121,7 +121,7 @@ const DB_ES = {
                     "title": "Protocolo de Emergencia y Voz IP",
                     "description": "Diseño para el estrés con comunicaciones integradas.",
                     "image": "projects/monitoring/sc-5.webp",
-                    "detail": "Diseñamos un <b>asistente de emergencia paso a paso</b> que integra telefonía VoIP para una respuesta letal: <ul><li><b>Llamadas Tripartitas:</b> El monitorista puede enlazar simultáneamente al custodio, al 911 y al coordinador desde la misma interfaz sin perder el hilo del protocolo.</li><li><b>Automatización de Alertas:</b> Mientras el monitorista sigue el flujo guiado, el sistema llama automáticamente a los líderes de seguridad en orden jerárquico.</li><li><b>Cierre de Crisis:</b> La emergencia la inicia el monitorista pero la documentación final y el cierre técnico lo realiza el Coordinador, asegurando una bitácora profesional y completa.</li></ul>"
+                    "detail": "Diseñamos un <b>asistente de emergencia paso a paso</b> que integra telefonía VoIP para una respuesta inmediata: <ul><li><b>Llamadas Tripartitas:</b> El monitorista puede enlazar simultáneamente al custodio, al 911 y al coordinador desde la misma interfaz sin perder el hilo del protocolo.</li><li><b>Automatización de Alertas:</b> Mientras el monitorista sigue el flujo guiado, el sistema llama automáticamente a los líderes de seguridad en orden jerárquico.</li><li><b>Cierre de Crisis:</b> La emergencia la inicia el monitorista pero la documentación final y el cierre técnico lo realiza el Coordinador, asegurando una bitácora profesional y completa.</li></ul>"
                 },
                 {
                     "title": "Gobernanza Macro, Feedback Sonoro y Portal del Cliente",
@@ -156,7 +156,7 @@ const DB_ES = {
             id: "torre-control",
             title: "Torre de control",
             image: "projects/control-tower/hero.webp",
-            tags: ["Logística de Seguridad", "Eficiencia Operativa", "SaaS", "Figma"],
+            tags: ["Seguridad logística", "Eficiencia Operativa", "SaaS", "Figma"],
             challenge: "La fragmentación de datos causada por múltiples proveedores de GPS obligaba a los clientes a monitorear hasta <b>300 cuentas espejo independientes</b>. Esta dispersión generaba una ceguera operativa crítica, donde la detección de un incidente ocurría cuando la recuperación del activo ya era irreversible.",
             description: "Diseñamos una <b>plataforma de centralización</b> que unifica las APIs de los distintos proveedores GPS de cada cliente en una sola interfaz proactiva. El sistema transforma la vigilancia manual en una gestión por excepción, utilizando algoritmos visuales y alertas sonoras para garantizar una respuesta inmediata ante riesgos en ruta.",
             details: {
@@ -170,7 +170,7 @@ const DB_ES = {
                 {
                     title: "Introducción: El Costo del Silencio y la Fragmentación",
                     description: "Contexto de seguridad logística y el desafío de las Cuentas Espejo.",
-                    detail: "<div class='context-stats'><div class='context-stat-card'><span class='context-stat-value'>$7,000 MDP</span><span class='context-stat-label'>pérdidas anuales por robo al transporte de carga en México</span></div><div class='context-stat-card'><span class='context-stat-value'>300</span><span class='context-stat-label'>Cuentas Espejo individuales que cada cliente gestionaba manualmente</span></div><div class='context-stat-card'><span class='context-stat-value'>3 horas</span><span class='context-stat-label'>de ciclos de revisión manual, permitiendo que los incidentes fueran ya irreversibles</span></div></div><ul><li><b>El Caos Inicial:</b> Revisar manualmente cada unidad tomaba ciclos de hasta 3 horas, permitiendo que un incidente fuera detectado cuando ya era irreversible.</li><li><b>La Transformación:</b> Diseñamos <b>Torre de Control</b>, un Hub que unifica APIs de rastreo en una interfaz proactiva para eliminar el 'gap' de tiempo entre el evento y la reacción.</li></ul>"
+                    detail: "<div class='context-stats'><div class='context-stat-card'><span class='context-stat-value'>$7.000 millones MXN</span><span class='context-stat-label'>pérdidas anuales por robo al transporte de carga en México</span></div><div class='context-stat-card'><span class='context-stat-value'>300</span><span class='context-stat-label'>Cuentas Espejo individuales que cada cliente gestionaba manualmente</span></div><div class='context-stat-card'><span class='context-stat-value'>3 horas</span><span class='context-stat-label'>de ciclos de revisión manual, permitiendo que los incidentes fueran ya irreversibles</span></div></div><ul><li><b>El Caos Inicial:</b> Revisar manualmente cada unidad tomaba ciclos de hasta 3 horas, permitiendo que un incidente fuera detectado cuando ya era irreversible.</li><li><b>La Transformación:</b> Diseñamos <b>Torre de Control</b>, un Hub que unifica APIs de rastreo en una interfaz proactiva para eliminar el tiempo muerto entre el evento y la reacción.</li></ul>"
                 },
                 {
                     title: "Diagnóstico y Hipótesis de Diseño",
@@ -203,15 +203,10 @@ const DB_ES = {
                     detail: "Torre de Control escala el acceso según el rol para mantener la integridad del negocio: <ul><li><b>Operadores:</b> Foco en respuesta rápida a alertas e incidentes.</li><li><b>Transportes:</b> Autogestión de flotas y carga masiva de cuentas espejo.</li><li><b>Administradores:</b> Auditoría total de logs y configuración de reglas de negocio personalizadas.</li></ul>"
                 },
                 {
-                    title: "Prototipo",
-                    description: "Video del flujo en construcción.",
-                    detail: "<div style='padding:40px 0; text-align:center; color:var(--muted-text); font-style:italic;'>🚧 Video del flujo en construcción — Próximamente se agregará un prototipo interactivo detallando el flujo completo de la Torre de Control.</div>"
-                },
-                {
                     title: "Impacto y Resultados (KPIs)",
                     description: "Resultados tangibles de la implementación del Hub.",
 
-                    detail: "<div class='kpi-grid'><div class='kpi-card'><span class='kpi-label'>Centralización</span><span class='kpi-value'>100%</span><span class='kpi-desc'>De las cuentas espejo unificadas en un solo comando central.</span></div><div class='kpi-card'><span class='kpi-label'>Tiempo de Reacción</span><span class='kpi-value'>Inmediato</span><span class='kpi-desc'>Reducción drástica del gap de respuesta gracias a la jerarquía sonora y visual.</span></div><div class='kpi-card'><span class='kpi-label'>Carga Cognitiva</span><span class='kpi-value'>Mínima</span><span class='kpi-desc'>Optimización del bienestar del operador al eliminar el monitoreo de 300 pestañas.</span></div></div>"
+                    detail: "<div class='kpi-grid'><div class='kpi-card'><span class='kpi-label'>Centralización</span><span class='kpi-value'>100%</span><span class='kpi-desc'>De las cuentas espejo unificadas en un solo comando central.</span></div><div class='kpi-card'><span class='kpi-label'>Niveles de alerta</span><span class='kpi-value'>3</span><span class='kpi-desc'>Informativo, medio y crítico: el sonido y la jerarquía visual indican qué atender primero.</span></div><div class='kpi-card'><span class='kpi-label'>Monitoreo</span><span class='kpi-value'>1 pantalla</span><span class='kpi-desc'>En lugar de revisar hasta 300 cuentas espejo por separado.</span></div></div>"
                 },
                 {
                     title: "Conclusión: Escalabilidad y Automatización",
@@ -228,9 +223,9 @@ const DB_EN = {
         {
             id: "centaurus",
             title: "Centaurus App 2.0",
-            tags: ["Security Logistics", "Operational Efficiency", "Animations", "Mobile App", "Figma"],
+            tags: ["Logistics Security", "Operational Efficiency", "Animations", "Mobile App", "Figma"],
             image: "projects/app-centaurus/hero.webp",
-            challenge: "The lack of field visibility in physical truck escorts prevented knowing the real status of services, limiting response to <b>route events</b> and generating information blindness that directly impacted billing and security.",
+            challenge: "With no visibility into the security escorts protecting trucks on the road, nobody knew the real status of each service. This limited the response to <b>incidents en route</b> and created blind spots that directly affected billing and security.",
             description: "We developed a proactive <b>End-to-End</b> experience integrated into the monitoring console, where the system automatically suggests and initiates actions to ensure total traceability through a high-efficiency interface with offline support.",
             details: {
                 role: "Senior Product / Motion Designer",
@@ -242,38 +237,38 @@ const DB_EN = {
             sections: [
                 {
                     title: "Context: Real-time logistics security",
-                    description: "<b>Detecta Security</b> offers physical escort and satellite tracking technology solutions to prevent freight theft.",
-                    detail: "The Centaurus app was born to digitize physical vehicle escorts and replace a fragmented ecosystem. Until that moment, clients, escorts, and operators coordinated services through WhatsApp groups. This informality caused a massive loss of critical information: call transcriptions and manual reports made field tracking difficult, preventing a quick response to incidents."
+                    description: "<b>Detecta Security</b> provides security escorts and satellite tracking technology to prevent cargo theft.",
+                    detail: "The Centaurus app was created to digitize security escort services and replace a fragmented ecosystem. Until then, clients, guards, and operators coordinated services through WhatsApp groups. This informality caused a massive loss of critical information: call transcriptions and manual reports made field tracking difficult, preventing a quick response to incidents."
                 },
                 {
                     title: "V1.0: The engineering gap",
-                    description: "A functional but disconnected digitization from the escort's reality.",
+                    description: "Functional, but disconnected from the guards' reality.",
                     image: "projects/app-centaurus/sc-1.webp",
-                    detail: "The first version was designed only by the technical team, prioritizing functionality over experience. Its dense interface forced the escort to navigate complex flows under high stress. Furthermore, the system did not allow offline logs, a critical failure in routes with unstable signal. This resulted in constant user rejection and imprecise data for the monitoring team."
+                    detail: "The first version was designed only by the technical team, prioritizing functionality over experience. Its dense interface forced guards to navigate complex flows under high stress. Furthermore, the system did not allow offline logs, a critical failure in routes with unstable signal. This resulted in constant user rejection and imprecise data for the monitoring team."
                 },
                 {
-                    title: "My Intervention: Diagnosis and Redesign",
+                    title: "My Role: Diagnosis and Redesign",
                     description: "Transforming the tool into an asset centered on the user and the business.",
                     image: "projects/app-centaurus/sc-2.webp",
-                    detail: "Upon taking over the project, I conducted interviews with escorts to identify field pain points and monitoring difficulties. I executed an <b>integral redesign</b> focused on simplicity and reduction of cognitive load. <br><br><b>My design hypotheses:</b> <br><ul><li><b>Centralization:</b> If we connect the data with Saphiro, we eliminate information blindness and accelerate incident response.</li><li><b>Minimalism and visual hierarchy:</b> If we simplify the interface to the minimum, we will reduce human error by 90% through automated processes.</li><li><b>AI Validation:</b> If we use AI models, we can anticipate operational failures before deployment.</li></ul>"
+                    detail: "Upon taking over the project, I conducted interviews with guards to identify pain points in the field and in monitoring. I led a <b>full redesign</b> focused on simplicity and reduction of cognitive load. <br><br><b>My design hypotheses:</b> <br><ul><li><b>Centralization:</b> If we connect the data with Saphiro, we eliminate blind spots and accelerate incident response.</li><li><b>Minimalism and visual hierarchy:</b> If we simplify the interface to the minimum, we will reduce human error by 90% through automated processes.</li><li><b>AI Validation:</b> If we use AI models, we can anticipate operational failures before deployment.</li></ul>"
                 },
                 {
                     title: "Continuous Learning: Field Adjustments",
                     description: "Agile validation to adapt the app to real human behavior.",
                     image: "projects/app-centaurus/sc-3.webp",
-                    detail: "We worked in agile cycles with the Product Owner and Customer Success. <b>Key milestones:</b> <br><ul><li><b>Synthetic Users:</b> We generated AI-based profiles from interviews to quickly validate decisions.</li><li><b>Expense Pivot:</b> Noticing escorts preferred group photos of evidence, we changed individual uploads to bulk uploads (48h window), eliminating hours of administrative rework.</li><li><b>Status Visibility (Nielsen #1):</b> We added detailed synchronization indicators. This gave users certainty about their information being received, achieving 100% escort satisfaction with their work visibility.</li></ul>"
+                    detail: "We worked in agile cycles with the Product Owner and Customer Success. <b>Key milestones:</b> <br><ul><li><b>Synthetic Users:</b> We generated AI-based profiles from interviews to quickly validate decisions.</li><li><b>Expense Pivot:</b> Noticing that guards preferred group photos of evidence, we changed individual uploads to bulk uploads (48h window), eliminating hours of administrative rework.</li><li><b>Status Visibility (Nielsen #1):</b> We added detailed synchronization indicators. This gave users certainty about their information being received, and 100% of guards reported being satisfied with the visibility of their work.</li></ul>"
                 },
                 {
                     title: "Execution: Offline Architecture",
                     description: "Guaranteed operational traceability even without connectivity.",
                     image: "projects/app-centaurus/sc-4.webp",
-                    detail: "We designed an <b>offline-first</b> architecture that allows uninterrupted event logging in signal-free areas. This solution eliminated escort anxiety about data loss and guaranteed the monitoring console received precise information asynchronously, reducing operational friction by 70%."
+                    detail: "We designed an <b>offline-first</b> architecture that allows uninterrupted event logging in signal-free areas. This solution eliminated guards' anxiety about losing data and guaranteed the monitoring console received precise information asynchronously, reducing operational friction by 70%."
                 },
                 {
                     title: "Proactivity: Push Automation and Voice Commands",
                     description: "A passive assistant that prioritizes security and quick response.",
                     image: "projects/app-centaurus/sc-5.webp",
-                    detail: "We implemented a rules engine that triggers <b>proactive Push notifications</b>: if the escort doesn't respond, the system acts automatically. Additionally, we integrated voice commands for <b>hands-free</b> operation, allowing reporting of critical milestones without taking eyes off the road, minimizing accident risks."
+                    detail: "We implemented a rules engine that triggers <b>proactive Push notifications</b>: if the guard doesn't respond, the system acts automatically. Additionally, we integrated voice commands for <b>hands-free</b> operation, allowing reporting of critical milestones without taking eyes off the road, minimizing accident risks."
                 },
                 {
                     title: "Visual Feedback: Microinteractions",
@@ -283,13 +278,13 @@ const DB_EN = {
                         "projects/app-centaurus/Onboarding-1.json",
                         "projects/app-centaurus/Onboarding-2.json"
                     ],
-                    detail: "I reinforced key sections with <b>Lottie microinteractions</b>. These animations not only improve aesthetics but serve as immediate visual confirmation of successful actions and loading states, humanizing technology and guiding the escort intuitively during their day."
+                    detail: "I reinforced key sections with <b>Lottie microinteractions</b>. These animations not only improve aesthetics but serve as immediate visual confirmation of successful actions and loading states, humanizing technology and guiding guards intuitively through their shift."
                 },
                 {
                     title: "Design System: Dark Mode, Variables & Tokens",
                     description: "Building a flexible and accessible visual ecosystem for all platforms.",
                     image: "projects/app-centaurus/sc-7.webp",
-                    detail: "To ensure an optimal experience in any lighting condition, I built a <b>design system with native Dark Mode support</b>. <br><br><b>Key development highlights:</b> <br><ul><li><b>Visual Fatigue Management:</b> We designed dark mode specifically to reduce eye strain for escorts during night shifts or in low-light cab environments.</li><li><b>Technical Alignment (Design Tokens):</b> I collaborated closely with the engineering team to define a unified variable naming convention, ensuring color names were identical in design and development.</li><li><b>Guaranteed Accessibility:</b> We audited every contrast ratio to ensure all components were readable and accessible in both modes, meeting usability standards for critical environments.</li></ul>"
+                    detail: "To ensure an optimal experience in any lighting condition, I built a <b>design system with native Dark Mode support</b>. <br><br><b>Key development highlights:</b> <br><ul><li><b>Visual Fatigue Management:</b> We designed dark mode specifically to reduce eye strain for guards during night shifts or in low-light cab environments.</li><li><b>Technical Alignment (Design Tokens):</b> I collaborated closely with the engineering team to define a unified variable naming convention, ensuring color names were identical in design and development.</li><li><b>Guaranteed Accessibility:</b> We audited every contrast ratio to ensure all components were readable and accessible in both modes, meeting usability standards for critical environments.</li></ul>"
                 },
                 {
                     title: "Prototype",
@@ -299,7 +294,7 @@ const DB_EN = {
                 {
                     title: "Conclusion: Results and Impact",
                     description: "From guesswork to structured and reliable data.",
-                    detail: "Centaurus transformed operational blindness into <b>real evidence</b>. By digitizing the field, we achieved metrics that directly impacted business profitability: <div class='kpi-grid'><div class='kpi-card'><span class='kpi-label'>Operational Efficiency</span><span class='kpi-value'>-120h</span><span class='kpi-desc'>saved monthly in chat reviews and manual transcription.</span></div><div class='kpi-card'><span class='kpi-label'>Data Accuracy</span><span class='kpi-value'>98%</span><span class='kpi-desc'>effectiveness in event logging, drastically reducing informational noise.</span></div><div class='kpi-card'><span class='kpi-label'>Satisfaction (NPS)</span><span class='kpi-value'>+45%</span><span class='kpi-desc'>improvement in escort sentiment thanks to offline logging and the visibility of their expense evidence.</span></div></div><br><br>Want to see it in action? <a href='https://play.google.com/store/apps/details?id=io.detectasecurity.centaurus&hl=es' target='_blank' class='blue-link'>Download the Centaurus App on Google Play ↗</a>.<br>To understand the complete ecosystem, I invite you to review the details of the <a href='#detecta-monitoring-console' class='blue-link'>Monitoring Console</a> project."
+                    detail: "Centaurus turned operational blind spots into <b>real evidence</b>. By digitizing the field, we achieved metrics that directly impacted business profitability: <div class='kpi-grid'><div class='kpi-card'><span class='kpi-label'>Operational Efficiency</span><span class='kpi-value'>-120h</span><span class='kpi-desc'>saved monthly in chat reviews and manual transcription.</span></div><div class='kpi-card'><span class='kpi-label'>Data Accuracy</span><span class='kpi-value'>98%</span><span class='kpi-desc'>effectiveness in event logging, drastically reducing informational noise.</span></div><div class='kpi-card'><span class='kpi-label'>Satisfaction (NPS)</span><span class='kpi-value'>+45%</span><span class='kpi-desc'>improvement in guard satisfaction thanks to offline logging and the visibility of their expense evidence.</span></div></div><br><br>Want to see it in action? <a href='https://play.google.com/store/apps/details?id=io.detectasecurity.centaurus&hl=es' target='_blank' class='blue-link'>Download the Centaurus App on Google Play ↗</a>.<br>To understand the complete ecosystem, I invite you to review the details of the <a href='#detecta-monitoring-console' class='blue-link'>Monitoring Console</a> project."
                 }
             ]
         },
@@ -322,7 +317,7 @@ const DB_EN = {
                     "title": "Context: Detecta Security's Promise",
                     "description": "The business model built on preventive security.",
                     "image": "projects/monitoring/sc-1.webp",
-                    "detail": "Detecta Security provides physical escort for heavy cargo transportation. <b>Our differentiator is preventive security</b>. <ul><li><b>The Commitment (SLA):</b> The company contractually guarantees a status report every 25 minutes for each service in transit.</li><li><b>The Initial Chaos:</b> Before my intervention, monitors operated with manual Excel spreadsheets and WhatsApp groups, making it impossible to measure the actual time elapsed between reports and causing clients to detect anomalies before the control center itself.</li></ul>"
+                    "detail": "Detecta Security provides security escorts for heavy cargo transport. <b>Our differentiator is preventive security</b>. <ul><li><b>The Commitment (SLA):</b> The company contractually guarantees a status report every 25 minutes for each service in transit.</li><li><b>The Initial Chaos:</b> Before my work on the project, monitoring operators worked with manual Excel spreadsheets and WhatsApp groups, making it impossible to measure the actual time elapsed between reports and causing clients to detect anomalies before the control center itself.</li></ul>"
                 },
                 {
                     "title": "Diagnosis and Temporal Prioritization Logic",
@@ -334,25 +329,25 @@ const DB_EN = {
                     "title": "Iteration and Pivot: Learning from Failure",
                     "description": "How usability testing redefined the architecture.",
                     "image": "projects/monitoring/sc-3.webp",
-                    "detail": "Our first proposal separated the interface into two columns (services and alerts). <b>Testing revealed a critical confusion</b>: monitors didn't perceive the urgency of the side panel. <blockquote>'I thought the right side was a secondary message inbox, not critical security alerts.'</blockquote> <ul><li><b>The Change:</b> We eliminated the column division to unify the flow. Now, alerts are placed at the very top, forcing immediate attention.</li><li><b>Key Feedback:</b> We integrated a one-click 'Copy coordinates' button, enabling instant reporting to authorities under pressure.</li></ul>"
+                    "detail": "Our first proposal separated the interface into two columns (services and alerts). <b>Testing revealed a critical confusion</b>: monitoring operators didn't perceive the urgency of the side panel. <blockquote>'I thought the right side was a secondary message inbox, not critical security alerts.'</blockquote> <ul><li><b>The Change:</b> We eliminated the column division to unify the flow. Now, alerts are placed at the very top, forcing immediate attention.</li><li><b>Key Feedback:</b> We integrated a one-click 'Copy coordinates' button, enabling instant reporting to authorities under pressure.</li></ul>"
                 },
                 {
                     "title": "Communications and Operational Continuity",
                     "description": "Centralizing evidence and eliminating external phones.",
                     "image": "projects/monitoring/sc-4.webp",
-                    "detail": "We centralized operations to eliminate information dispersion: <ul><li><b>Context in < 2 Minutes:</b> Thanks to the history log, an incoming monitor can understand everything that occurred in a service in under 2 minutes, eliminating client friction from information loss during shift changes.</li><li><b>Total Audit Trail:</b> Field evidence is automatically linked to the service history, centralizing the operational 'truth' and eliminating the use of multiple information platforms.</li></ul>"
+                    "detail": "We centralized operations to eliminate information dispersion: <ul><li><b>Context in < 2 Minutes:</b> Thanks to the history log, an incoming operator can understand everything that occurred in a service in under 2 minutes, eliminating client friction from information loss during shift changes.</li><li><b>Total Audit Trail:</b> Field evidence is automatically linked to the service history, centralizing the operational 'truth' and eliminating the use of multiple information platforms.</li></ul>"
                 },
                 {
                     "title": "Emergency Protocol and VoIP",
                     "description": "Designing for stress with integrated communications.",
                     "image": "projects/monitoring/sc-5.webp",
-                    "detail": "We designed a <b>step-by-step emergency assistant</b> integrating VoIP telephony for a lethal response: <ul><li><b>Three-way Calls:</b> The monitor can simultaneously connect the escort, 911, and the coordinator from the same interface without losing track of the protocol.</li><li><b>Alert Automation:</b> While the monitor follows the guided flow, the system automatically calls security leaders in hierarchical order.</li><li><b>Crisis Closure:</b> The emergency is initiated by the monitor but the final documentation and technical closure is performed by the Coordinator, ensuring a professional and complete log.</li></ul>"
+                    "detail": "We designed a <b>step-by-step emergency assistant</b> integrating VoIP telephony for a rapid response: <ul><li><b>Three-way Calls:</b> The operator can simultaneously connect the guard, 911, and the coordinator from the same interface without losing track of the protocol.</li><li><b>Alert Automation:</b> While the operator follows the guided flow, the system automatically calls security leaders in hierarchical order.</li><li><b>Crisis Closure:</b> The emergency is initiated by the operator, but the final documentation and technical closure are handled by the Coordinator, ensuring a professional and complete log.</li></ul>"
                 },
                 {
                     "title": "Macro Governance, Audio Feedback, and Client Portal",
                     "description": "Ecosystem for coordinators and transparency for clients.",
                     "image": "projects/monitoring/sc-6.webp",
-                    "detail": "We closed the ecosystem with two key tools: <ul><li><b>Coordinator View:</b> Enables supervision of the entire team's time compliance and manual reassignment of services if an operator is overloaded.</li><li><b>Smart Audio Alerts:</b> We implemented an audio notification system for monitors and coordinators. Sounds vary in intensity (subtle for routine reports and escalating for critical alerts), enabling reaction to incidents without needing to constantly watch the screen.</li><li><b>Client Portal:</b> Clients can view their reports and 'Request Report' on demand, which automatically moves their service to the <b>Top 1 of the list</b> in the monitoring console.</li></ul>"
+                    "detail": "We closed the ecosystem with two key tools: <ul><li><b>Coordinator View:</b> Enables supervision of the entire team's time compliance and manual reassignment of services if an operator is overloaded.</li><li><b>Smart Audio Alerts:</b> We implemented an audio notification system for operators and coordinators. Sounds vary in intensity (subtle for routine reports and escalating for critical alerts), enabling reaction to incidents without needing to constantly watch the screen.</li><li><b>Client Portal:</b> Clients can view their reports and 'Request Report' on demand, which automatically moves their service to the <b>Top 1 of the list</b> in the monitoring console.</li></ul>"
                 },
                 {
                     "title": "Design System: Accessibility & Componentization",
@@ -373,7 +368,7 @@ const DB_EN = {
                 {
                     "title": "Conclusion: From Reactivity to Operational Culture",
                     "description": "A system that transformed how the team works, not just the tools they use.",
-                    "detail": "The Monitoring Console was not just an interface redesign: it was the catalyst for a cultural shift within the operational team. By structuring work around <b>real-time data and clear protocols</b>, we transformed individual intuition into a reproducible, auditable process. <ul><li><b>Team impact:</b> Monitors went from operating with anxiety and scattered tools to working with certainty — knowing exactly what to attend to and when.</li><li><b>Business impact:</b> Consistently meeting the 25-minute SLA strengthened client trust and positioned Detecta Security as a benchmark for preventive security in the market.</li><li><b>Foundation to scale:</b> The system architecture is designed to grow: new rules, new roles, and new integrations can be incorporated without breaking the existing flow.</li></ul>"
+                    "detail": "The Monitoring Console was not just an interface redesign: it was the catalyst for a cultural shift within the operational team. By structuring work around <b>real-time data and clear protocols</b>, we transformed individual intuition into a reproducible, auditable process. <ul><li><b>Team impact:</b> Operators went from working with anxiety and scattered tools to acting with certainty — knowing exactly what to attend to and when.</li><li><b>Business impact:</b> Consistently meeting the 25-minute SLA strengthened client trust and positioned Detecta Security as a benchmark for preventive security in the market.</li><li><b>Foundation to scale:</b> The system architecture is designed to grow: new rules, new roles, and new integrations can be incorporated without breaking the existing flow.</li></ul>"
                 }
             ]
         },
@@ -381,8 +376,8 @@ const DB_EN = {
             id: "torre-control",
             title: "Control Tower",
             image: "projects/control-tower/hero.webp",
-            tags: ["Security Logistics", "Operational Efficiency", "SaaS", "Figma"],
-            challenge: "Data fragmentation caused by multiple GPS providers forced clients to monitor up to <b>300 independent mirror accounts</b>. This dispersion created critical operational blindness, where incident detection occurred when asset recovery was already irreversible.",
+            tags: ["Logistics Security", "Operational Efficiency", "SaaS", "Figma"],
+            challenge: "Data fragmentation caused by multiple GPS providers forced clients to monitor up to <b>300 independent mirror accounts</b>. This dispersion created critical operational blind spots: by the time an incident was detected, it was too late to recover the cargo.",
             description: "We designed a <b>centralized platform</b> that unifies each client's GPS provider APIs into a single proactive interface, regardless of which provider they use. The system transforms manual surveillance into exception-based management, using visual algorithms and audio alerts to guarantee an immediate response to route risks.",
             details: {
                 role: "Lead Product Designer",
@@ -395,7 +390,7 @@ const DB_EN = {
                 {
                     title: "Introduction: The Cost of Silence and Fragmentation",
                     description: "Logistics security context and the Mirror Accounts challenge.",
-                    detail: "<div class='context-stats'><div class='context-stat-card'><span class='context-stat-value'>$7,000 MDP</span><span class='context-stat-label'>annual losses from freight theft in Mexico alone</span></div><div class='context-stat-card'><span class='context-stat-value'>300</span><span class='context-stat-label'>individual Mirror Accounts each client manually managed</span></div><div class='context-stat-card'><span class='context-stat-value'>3 hours</span><span class='context-stat-label'>manual review cycles, letting incidents become irreversible before detection</span></div></div><ul><li><b>The Initial Chaos:</b> Manually reviewing each unit took up to 3-hour cycles, allowing an incident to be detected only when it was already irreversible.</li><li><b>The Transformation:</b> We designed <b>Control Tower</b>, a Hub that unifies tracking APIs into a proactive interface to eliminate the time gap between the event and the reaction.</li></ul>"
+                    detail: "<div class='context-stats'><div class='context-stat-card'><span class='context-stat-value'>MXN 7 billion</span><span class='context-stat-label'>annual losses from cargo theft in Mexico alone</span></div><div class='context-stat-card'><span class='context-stat-value'>300</span><span class='context-stat-label'>individual Mirror Accounts each client manually managed</span></div><div class='context-stat-card'><span class='context-stat-value'>3 hours</span><span class='context-stat-label'>manual review cycles, letting incidents become irreversible before detection</span></div></div><ul><li><b>The Initial Chaos:</b> Manually reviewing each unit took up to 3-hour cycles, allowing an incident to be detected only when it was already irreversible.</li><li><b>The Transformation:</b> We designed <b>Control Tower</b>, a Hub that unifies tracking APIs into a proactive interface to eliminate the time gap between the event and the reaction.</li></ul>"
                 },
                 {
                     title: "Diagnosis and Design Hypotheses",
@@ -428,15 +423,10 @@ const DB_EN = {
                     detail: "Control Tower scales access by role to maintain business integrity: <ul><li><b>Operators:</b> Focus on rapid response to alerts and incidents.</li><li><b>Carriers:</b> Fleet self-management and bulk uploading of mirror accounts.</li><li><b>Administrators:</b> Full log auditing and configuration of custom business rules.</li></ul>"
                 },
                 {
-                    title: "Prototype",
-                    description: "Flow video under construction.",
-                    detail: "<div style='padding:40px 0; text-align:center; color:var(--muted-text); font-style:italic;'>🚧 Flow video under construction — An interactive prototype detailing the full Control Tower flow will be added soon.</div>"
-                },
-                {
                     title: "Impact and Results (KPIs)",
                     description: "Tangible results from the Hub implementation.",
 
-                    detail: "<div class='kpi-grid'><div class='kpi-card'><span class='kpi-label'>Centralization</span><span class='kpi-value'>100%</span><span class='kpi-desc'>Of mirror accounts unified in a single central command.</span></div><div class='kpi-card'><span class='kpi-label'>Reaction Time</span><span class='kpi-value'>Immediate</span><span class='kpi-desc'>Dramatic reduction of the response gap thanks to the sound and visual hierarchy.</span></div><div class='kpi-card'><span class='kpi-label'>Cognitive Load</span><span class='kpi-value'>Minimal</span><span class='kpi-desc'>Optimization of operator wellbeing by eliminating the monitoring of 300 tabs.</span></div></div>"
+                    detail: "<div class='kpi-grid'><div class='kpi-card'><span class='kpi-label'>Centralization</span><span class='kpi-value'>100%</span><span class='kpi-desc'>Of mirror accounts unified in a single central command.</span></div><div class='kpi-card'><span class='kpi-label'>Alert levels</span><span class='kpi-value'>3</span><span class='kpi-desc'>Informational, medium, and critical: sound and visual hierarchy show what to handle first.</span></div><div class='kpi-card'><span class='kpi-label'>Monitoring</span><span class='kpi-value'>1 screen</span><span class='kpi-desc'>Instead of checking up to 300 separate mirror accounts.</span></div></div>"
                 },
                 {
                     title: "Conclusion: Scalability and Automation",

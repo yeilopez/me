@@ -3,6 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
+  <!-- El sitio ya tiene modo claro y oscuro: así Safari y otros navegadores no lo ajustan por su cuenta -->
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yeison Bedoya Lopez | Senior Product Designer - UX UI</title>
   <meta name="description" content="Yeison Bedoya Lopez, Senior Product Designer (UX/UI) en Manizales, Colombia. Más de 8 años diseñando productos digitales SaaS, B2B y B2C, sistemas de diseño, IA y motion.">
@@ -18,7 +20,7 @@
   <meta property="og:locale" content="es_CO">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Yeison Bedoya Lopez | Senior Product Designer - UX UI">
-  <meta property="og:description" content="Diseño productos digitales con impacto en el negocio y las personas. Producto, UX/UI, design systems e IA.">
+  <meta property="og:description" content="Diseño productos digitales con impacto en el negocio y las personas. Producto, UX/UI, sistemas de diseño e IA.">
   <meta property="og:url" content="https://yeilopez.github.io/me/es.html">
   <meta property="og:image" content="https://yeilopez.github.io/me/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -33,7 +35,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
   <link rel="shortcut icon" href="assets/favicon/favicon.ico">
   <link rel="manifest" href="assets/favicon/site.webmanifest">
-  <meta name="theme-color" content="#1A1A1A">
+  <meta name="theme-color" content="#181C20">
+  <!-- El sitio tiene su propio modo oscuro: pide a la extensión Dark Reader que no lo modifique -->
+  <meta name="darkreader-lock">
   <script>
     (function () {
       const storedTheme = localStorage.getItem('theme');
@@ -50,7 +54,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=11.9">
+  <link rel="stylesheet" href="css/style.css?v=13.2">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -170,7 +174,7 @@
           <a href="https://www.behance.net/yeilpz" target="_blank" rel="me noopener" aria-label="Behance" data-tooltip="Behance">
             <span class="social-badge">Be</span>
           </a>
-          <a href="mailto:yeilopez.design@gmail.com?subject=Contacto%20desde%20la%20web" aria-label="Email" data-tooltip="Enviar mensaje">
+          <a href="mailto:yeilopez.design@gmail.com?subject=Contacto%20desde%20la%20web" aria-label="Correo" data-tooltip="Enviar mensaje">
             <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
           </a>
         </div>
@@ -197,7 +201,7 @@
       <div class="menu-footer">
         <a class="btn-cv" href="assets/pdf/a_cv-su_yeison-bedoya-lopez_product-design.pdf" download="a_cv-su_yeison-bedoya-lopez_product-design.pdf">
           <svg class="icon" aria-hidden="true"><use href="#icon-file-down"/></svg>
-          <span>Descargar cv</span>
+          <span>Descargar CV</span>
         </a>
         <div class="mobile-theme-row">
           <a href="index.html" onclick="localStorage.setItem('language','en')" class="mode-item">
@@ -233,7 +237,7 @@
               <a href="https://www.behance.net/yeilpz" target="_blank" rel="me noopener" aria-label="Behance" data-tooltip="Behance">
                 <span class="social-badge">Be</span>
               </a>
-              <a href="mailto:yeilopez.design@gmail.com?subject=Contacto%20desde%20la%20web" aria-label="Email" data-tooltip="Enviar mensaje">
+              <a href="mailto:yeilopez.design@gmail.com?subject=Contacto%20desde%20la%20web" aria-label="Correo" data-tooltip="Enviar mensaje">
                 <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
               </a>
             </div>
@@ -252,7 +256,7 @@
       </ul>
       <a class="btn-cv" href="assets/pdf/a_cv-su_yeison-bedoya-lopez_product-design.pdf" download="a_cv-su_yeison-bedoya-lopez_product-design.pdf">
         <svg class="icon" aria-hidden="true"><use href="#icon-file-down"/></svg>
-        <span>Descargar cv</span>
+        <span>Descargar CV</span>
       </a>
     </nav>
 
@@ -329,7 +333,7 @@
           <div class="project-filter-sticky hsticky-filter">
             <div class="project-filter-tabs" id="project-filter-tabs" role="tablist" aria-label="Filtrar proyectos">
               <button class="filter-tab active" data-filter="product" role="tab" aria-selected="true">UX / UI / Producto</button>
-              <button class="filter-tab" data-filter="animation" role="tab" aria-selected="false">Gráfico y animaciones</button>
+              <button class="filter-tab" data-filter="animation" role="tab" aria-selected="false">Diseño gráfico y animación</button>
               <button class="filter-tab" data-filter="all" role="tab" aria-selected="false">Todos</button>
             </div>
           </div>
@@ -340,13 +344,13 @@
                 <img src="projects/app-centaurus/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
               </a>
               <div class="project-card-body">
-                <div class="project-card-tags"><span>Logística de Seguridad</span> <span>Eficiencia Operativa</span> <span>Animaciones</span></div>
+                <div class="project-card-tags"><span>Seguridad logística</span> <span>Eficiencia Operativa</span> <span>Animaciones</span></div>
                 <h4 class="project-card-title">App Centaurus 2.0</h4>
                 <div class="project-card-metrics">
                   <div class="project-metric"><span class="project-metric-value">−120h/mes</span> <span class="project-metric-label">ahorradas en revisión de chats</span></div>
-                  <div class="project-metric"><span class="project-metric-value">+45%</span> <span class="project-metric-label">satisfacción del custodio</span></div>
+                  <div class="project-metric"><span class="project-metric-value">+45%</span> <span class="project-metric-label">satisfacción de los custodios (NPS)</span></div>
                 </div>
-                <p class="project-card-desc">App Android para custodios con soporte offline, reportes automatizados y microinteracciones Lottie. −120h/mes en revisión manual y 98% de precisión en datos.</p>
+                <p class="project-card-desc">App Android para los custodios que protegen camiones de carga, con soporte sin conexión, reportes automatizados y microinteracciones Lottie. −120h/mes en revisión manual y 98% de precisión en datos.</p>
                 <a class="project-card-btn" href="#centaurus" aria-label="Ver proyecto: App Centaurus 2.0">
                   Ver proyecto
                   <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
@@ -358,13 +362,13 @@
                 <img src="projects/monitoring/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
               </a>
               <div class="project-card-body">
-                <div class="project-card-tags"><span>Control Tower</span> <span>SLA Strategy</span> <span>Product Strategy</span></div>
+                <div class="project-card-tags"><span>Torre de control</span> <span>Estrategia de SLA</span> <span>Estrategia de producto</span></div>
                 <h4 class="project-card-title">Consola de Monitoreo</h4>
                 <div class="project-card-metrics">
-                  <div class="project-metric"><span class="project-metric-value">25 → 15 min</span> <span class="project-metric-label">tiempo promedio de reporte</span></div>
+                  <div class="project-metric"><span class="project-metric-value">15 min</span> <span class="project-metric-label">tiempo promedio de reporte (SLA de 25 min)</span></div>
                   <div class="project-metric"><span class="project-metric-value">100%</span> <span class="project-metric-label">cumplimiento de SLA con el cliente</span></div>
                 </div>
-                <p class="project-card-desc">De WhatsApp/Excel a una plataforma unificada con SLA 100% auditable. Tiempo de reporte reducido de 25 a 15 minutos en promedio.</p>
+                <p class="project-card-desc">De WhatsApp y Excel a una sola plataforma con SLA 100% auditable: un reporte cada 15 minutos en promedio, frente a un compromiso de 25.</p>
                 <a class="project-card-btn" href="#detecta-monitoring-console" aria-label="Ver proyecto: Consola de Monitoreo">
                   Ver proyecto
                   <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
@@ -376,7 +380,7 @@
                 <img src="projects/control-tower/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
               </a>
               <div class="project-card-body">
-                <div class="project-card-tags"><span>Logística de Seguridad</span> <span>Eficiencia Operativa</span> <span>SaaS</span></div>
+                <div class="project-card-tags"><span>Seguridad logística</span> <span>Eficiencia Operativa</span> <span>SaaS</span></div>
                 <h4 class="project-card-title">Torre de control</h4>
                 <p class="project-card-desc">Plataforma que centraliza la operación de los clientes independientemente de sus proveedores GPS, con +300 cuentas unificadas, alertas sonoras y gestión por excepción.</p>
                 <a class="project-card-btn" href="#torre-control" aria-label="Ver proyecto: Torre de control">
@@ -390,9 +394,9 @@
                 <img src="projects/ike/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
               </a>
               <div class="project-card-body">
-                <div class="project-card-tags"><span>Digitalización</span> <span>Web App</span> <span>UX/UI</span></div>
+                <div class="project-card-tags"><span>Digitalización</span> <span>App web</span> <span>UX/UI</span></div>
                 <h4 class="project-card-title">Iké</h4>
-                <p class="project-card-desc">Webapp que digitalizó al 100% la contratación de servicios: desde la solicitud hasta la confirmación, eliminando por completo la gestión manual.</p>
+                <p class="project-card-desc">App web que digitalizó al 100% la contratación de servicios: desde la solicitud hasta la confirmación, eliminando por completo la gestión manual.</p>
                 <a class="project-card-btn" href="https://www.behance.net/gallery/157329162/Webapp-Responsive" target="_blank" rel="noopener" aria-label="Ver en Behance: Iké">
                   Ver en Behance
                   <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
@@ -404,7 +408,7 @@
                 <img src="projects/hubbing/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
               </a>
               <div class="project-card-body">
-                <div class="project-card-tags"><span>Sistema de Gestión</span> <span>Web Platform</span> <span>Mobile Apps</span></div>
+                <div class="project-card-tags"><span>Sistema de Gestión</span> <span>Plataforma web</span> <span>Apps móviles</span></div>
                 <h4 class="project-card-title">Hubbing</h4>
                 <p class="project-card-desc">6 apps Flutter (iOS/Android) + plataforma web para gestión de rutas, flota, personal y controles de calidad en un ecosistema centralizado.</p>
                 <a class="project-card-btn" href="https://www.behance.net/gallery/198662859/Hubbing-Latam-Web-Platform-and-Mobile-Apps" target="_blank" rel="noopener" aria-label="Ver en Behance: Hubbing">
@@ -491,10 +495,10 @@
                 <div class="timeline-card" data-date="2024 - 2026">
                   <h4>Detecta</h4>
                   <p class="timeline-role">Product Designer</p>
-                  <p class="timeline-location">B2B logistics security · Remoto (Para México)</p>
+                  <p class="timeline-location">Seguridad logística B2B · Remoto (México)</p>
                   <ul>
                     <li>Rediseñé la app Centaurus 2.0 (Android) con arquitectura offline-first, comandos de voz y microinteracciones con Lottie, reduciendo la carga de revisión manual en más de 120 horas al mes.</li>
-                    <li>Unifiqué la Consola de Monitoreo junto a ingeniería y operaciones (telemetría, VoIP y protocolos), reduciendo el tiempo de reporte de 25 a 15 min con SLA medible y auditable.</li>
+                    <li>Unifiqué la Consola de Monitoreo junto a ingeniería y operaciones (telemetría, VoIP y protocolos), logrando un promedio de 15 minutos por reporte frente a un SLA de 25, ahora medible y auditable.</li>
                     <li>Diseñé la Torre de Control para centralizar 300+ cuentas GPS y transformar el monitoreo en una gestión por excepción.</li>
                     <li>Construí y extendí un sistema de diseño con tokens y criterios de accesibilidad WCAG AA en los 3 productos.</li>
                   </ul>
@@ -508,7 +512,7 @@
                 <div class="timeline-card" data-date="2023 - 2024">
                   <h4>Belog IT</h4>
                   <p class="timeline-role">Product Designer</p>
-                  <p class="timeline-location">Software factory · Híbrido (En Argentina)</p>
+                  <p class="timeline-location">Fábrica de software · Híbrido (Argentina)</p>
                   <ul>
                     <li>Diseñé 1 plataforma web y 6 aplicaciones de gestión en Flutter (iOS y Android) para la gestión interna de Hubbing Latam.</li>
                     <li>Construí un sistema de diseño con base compartida y variaciones por línea de negocio para agilizar los desarrollos.</li>
@@ -524,10 +528,10 @@
                 <div class="timeline-card" data-date="2021 - 2022">
                   <h4>Fiera Studio</h4>
                   <p class="timeline-role">Diseñador UX/UI</p>
-                  <p class="timeline-location">Software factory · Híbrido (En Argentina)</p>
+                  <p class="timeline-location">Fábrica de software · Híbrido (Argentina)</p>
                   <ul>
                     <li>Simplifiqué los procesos de Iké Asistencia con producto digital utilizado por más de 2 millones de usuarios.</li>
-                    <li>Creé ilustraciones para los diferentes productos de la webapp y animaciones para remarcar las acciones y feedback de usuario.</li>
+                    <li>Creé ilustraciones para los diferentes productos de la app web y animaciones para remarcar las acciones y feedback de usuario.</li>
                     <li>Diseñé desde cero DemandCloud, un SaaS B2B que abarca incorporación, panel de control, programación y reportes.</li>
                   </ul>
                 </div>
@@ -540,7 +544,7 @@
                 <div class="timeline-card" data-date="2017 - 2021">
                   <h4>Educaedu</h4>
                   <p class="timeline-role">Diseñador UX/UI</p>
-                  <p class="timeline-location">B2C EdTech · Híbrido (En Argentina)</p>
+                  <p class="timeline-location">EdTech B2C · Híbrido (Argentina)</p>
                   <ul>
                     <li>Rediseñé páginas de captación optimizando estrategia de contenido y UI, contribuyendo a aumentar las inscripciones un 20%.</li>
                   </ul>
@@ -629,7 +633,7 @@
         </div>
         <div class="section-content contact-content">
           <h3 class="contact-title">Hablemos.</h3>
-          <p class="contact-sub">Para algún trabajo o colaboración envíame un mensaje.</p>
+          <p class="contact-sub">¿Tienes una vacante o un proyecto en mente? Escríbeme.</p>
           <a class="btn-primary" href="mailto:yeilopez.design@gmail.com?subject=Contacto%20desde%20la%20web">
             Enviar mensaje
           </a>
@@ -670,8 +674,8 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=5.1"></script>
-  <script src="js/main.js?v=5.5"></script>
+  <script src="js/data.js?v=5.2"></script>
+  <script src="js/main.js?v=6.2"></script>
 
 </body>
 
