@@ -1,20 +1,30 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Yeison Bedoya Lopez — Senior Product Designer UX UI en Manizales, Colombia. Producto, design systems, IA y motion.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Yeison Bedoya Lopez | Senior Product Designer - UX UI">
-  <meta property="og:description" content="Diseño productos digitales con impacto en el negocio y las personas. Producto, UX/UI, design systems e IA.">
-  <meta property="og:image" content="https://yeilopez.github.io/me/assets/avatar.png">
-  <meta property="og:url" content="https://yeilopez.github.io/me/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Yeison Bedoya Lopez | Senior Product Designer">
-  <meta name="twitter:description" content="Product Designer UX UI — Manizales, Colombia.">
-  <meta name="twitter:image" content="https://yeilopez.github.io/me/assets/avatar.png">
   <title>Yeison Bedoya Lopez | Senior Product Designer - UX UI</title>
+  <meta name="description" content="Yeison Bedoya Lopez, Senior Product Designer (UX/UI) based in Manizales, Colombia. 8+ years designing SaaS, B2B and B2C digital products, design systems, AI and motion.">
+  <meta name="author" content="Yeison Bedoya Lopez">
+  <link rel="canonical" href="https://yeilopez.github.io/me/">
+  <link rel="alternate" hreflang="es" href="https://yeilopez.github.io/me/es.html">
+  <link rel="alternate" hreflang="en" href="https://yeilopez.github.io/me/">
+  <link rel="alternate" hreflang="x-default" href="https://yeilopez.github.io/me/">
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="Yeison">
+  <meta property="profile:last_name" content="Bedoya Lopez">
+  <meta property="og:site_name" content="Yeison Bedoya Lopez">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_CO">
+  <meta property="og:title" content="Yeison Bedoya Lopez | Senior Product Designer - UX UI">
+  <meta property="og:description" content="I design digital products with impact on business and people. Product, UX/UI, design systems and AI.">
+  <meta property="og:url" content="https://yeilopez.github.io/me/">
+  <meta property="og:image" content="https://yeilopez.github.io/me/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yeison Bedoya Lopez, Senior Product Designer - UX UI">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -33,31 +43,84 @@
         document.documentElement.classList.add('dark');
       }
 
-      const storedLang = localStorage.getItem('language');
-      const path = window.location.pathname;
-      const isEnPage = path.includes('en.html');
-
-      if (storedLang) {
-        if (storedLang === 'en' && !isEnPage) window.location.replace('en.html');
-        if (storedLang === 'es' && isEnPage) window.location.replace('index.html');
-      } else {
-        const browserLang = (navigator.language || 'en').split('-')[0];
-        if (browserLang === 'en' && !isEnPage) {
-          window.location.replace('en.html');
-        }
+      // Solo se redirige a quien ya eligió idioma. A los demás se les sugiere
+      // (ver initLangHint en main.js), así los buscadores leen las dos versiones.
+      if (localStorage.getItem('language') === 'es') {
+        window.location.replace('es.html' + window.location.search + window.location.hash);
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=10.11">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <link rel="stylesheet" href="css/style.css?v=11.8">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Yeison Bedoya Lopez",
-      "jobTitle": "Senior Product Designer",
-      "url": "https://yeilopez.github.io/me/"
+      "@type": "ProfilePage",
+      "@id": "https://yeilopez.github.io/me/",
+      "url": "https://yeilopez.github.io/me/",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://yeilopez.github.io/me/#person",
+        "name": "Yeison Bedoya Lopez",
+        "alternateName": "Yeison Bedoya",
+        "jobTitle": "Senior Product Designer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Fusemachines",
+          "url": "https://www.fusemachines.com/"
+        },
+        "description": "Yeison Bedoya Lopez, Senior Product Designer (UX/UI) based in Manizales, Colombia. 8+ years designing SaaS, B2B and B2C digital products, design systems, AI and motion.",
+        "url": "https://yeilopez.github.io/me/",
+        "image": "https://yeilopez.github.io/me/assets/avatar-cutout.webp",
+        "email": "mailto:yeilopez.design@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Manizales",
+          "addressCountry": "CO"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/yeilpz/",
+          "https://www.behance.net/yeilpz",
+          "https://github.com/yeilopez"
+        ],
+        "knowsLanguage": [
+          "es",
+          "en"
+        ],
+        "knowsAbout": [
+          "Product Strategy",
+          "AI-assisted Development",
+          "UX/UI",
+          "Claude / Cursor / Codex",
+          "MCPs",
+          "Agents",
+          "Design Thinking",
+          "Metrics",
+          "User Research",
+          "Agile Methodologies",
+          "Figma (Expert)",
+          "Prototyping",
+          "Design Systems",
+          "Accessibility (WCAG)",
+          "Motion design / Lottie",
+          "HTML CSS",
+          "Hotjar",
+          "Notion",
+          "Adobe Suite"
+        ],
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Universidad Tecnológica Nacional (UTN)",
+            "url": "https://www.utn.edu.ar/"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Universidad de Buenos Aires (UBA)",
+            "url": "https://www.uba.ar/"
+          }
+        ]
+      }
     }
   </script>
   <script type="text/javascript">
@@ -70,89 +133,105 @@
 </head>
 
 <body>
+  <!-- Iconos de Lucide 1.98.0 (ISC) https://lucide.dev/icons/ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="icon-book-open-text" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M16 13h2" /><path d="M16 9h2" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /><path d="M6 13h2" /><path d="M6 9h2" /></symbol>
+    <symbol id="icon-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /><path d="M14 2v2" /><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /><path d="M6 2v2" /></symbol>
+    <symbol id="icon-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 18v-6" /><path d="m9 15 3 3 3-3" /></symbol>
+    <symbol id="icon-folders" viewBox="0 0 24 24"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z" /><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1" /></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol>
+    <symbol id="icon-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+    <symbol id="icon-map-pin-house" viewBox="0 0 24 24"><path d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z" /><path d="M18 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 .601.2" /><path d="M18 22v-3" /><circle cx="10" cy="10" r="3" /></symbol>
+    <symbol id="icon-message-circle-more" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /><path d="M8 12h.01" /><path d="M12 12h.01" /><path d="M16 12h.01" /></symbol>
+    <symbol id="icon-monitor-check" viewBox="0 0 24 24"><path d="m9 10 2 2 4-4" /><rect width="20" height="14" x="2" y="3" rx="2" /><path d="M12 17v4" /><path d="M8 21h8" /></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></symbol>
+    <symbol id="icon-square-arrow-out-up-right" viewBox="0 0 24 24"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6" /><path d="m21 3-9 9" /><path d="M15 3h6v6" /></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+  </svg>
   <div class="site">
-    <!-- Compact sticky header (appears on scroll) -->
     <div class="header-compact" id="header-compact" aria-hidden="true">
       <div class="header-compact-inner">
         <div class="info-s">
           <img src="assets/avatar.png" class="img-profile-s" alt="Yeison Bedoya Lopez" width="48" height="48">
           <div class="group-info-s">
-            <div class="name-s">YEISON BEDOYA LOPEZ</div>
-            <div class="role-s">SENIOR PRODUCT DESIGNER - UX UI</div>
+            <div class="name-s">Yeison Bedoya Lopez</div>
+            <div class="role-s">Senior Product Designer - UX UI</div>
           </div>
         </div>
         <div class="social social-s">
-          <a href="https://www.linkedin.com/in/yeilpz/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tooltip="LinkedIn">
+          <a href="https://www.linkedin.com/in/yeilpz/" target="_blank" rel="me noopener" aria-label="LinkedIn" data-tooltip="LinkedIn">
             <span class="social-badge">in</span>
           </a>
-          <a href="https://www.behance.net/yeilpz" target="_blank" rel="noopener" aria-label="Behance" data-tooltip="Behance">
+          <a href="https://www.behance.net/yeilpz" target="_blank" rel="me noopener" aria-label="Behance" data-tooltip="Behance">
             <span class="social-badge">Be</span>
           </a>
-          <a href="mailto:yeilopez.design@gmail.com?subject=Contacto%20desde%20la%20web" aria-label="Email" data-tooltip="Enviar mensaje">
-            <i data-lucide="mail"></i>
+          <a href="mailto:yeilopez.design@gmail.com?subject=Contact%20from%20website" aria-label="Email" data-tooltip="Send message">
+            <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
           </a>
         </div>
         <div class="menu-responsive-container">
-          <span class="menu-label hide-mobile">Menú</span>
-          <button class="toggle-menu" id="toggle-menu" aria-label="Abrir menú" aria-expanded="false">
+          <span class="menu-label hide-mobile">Menu</span>
+          <button class="toggle-menu" id="toggle-menu" aria-label="Open menu" aria-expanded="false">
             <span></span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile overlay menu -->
     <div id="menu" class="mobile-menu">
       <nav class="main-nav">
         <ul>
-          <li><a class="js-scroll-trigger" href="#about"><i data-lucide="coffee"></i> Sobre mí</a></li>
-          <li><a class="js-scroll-trigger" href="#projects"><i data-lucide="folders"></i> Proyectos</a></li>
-          <li><a class="js-scroll-trigger" href="#experience"><i data-lucide="monitor-check"></i> Experiencia</a></li>
-          <li><a class="js-scroll-trigger" href="#education"><i data-lucide="book-open-text"></i> Educación</a></li>
-          <li><a class="js-scroll-trigger" href="#contact"><i data-lucide="message-circle-more"></i> Contacto</a></li>
+          <li><a class="js-scroll-trigger" href="#about"><svg class="icon" aria-hidden="true"><use href="#icon-coffee"/></svg> About</a></li>
+          <li><a class="js-scroll-trigger" href="#projects"><svg class="icon" aria-hidden="true"><use href="#icon-folders"/></svg> Projects</a></li>
+          <li><a class="js-scroll-trigger" href="#experience"><svg class="icon" aria-hidden="true"><use href="#icon-monitor-check"/></svg> Experience</a></li>
+          <li><a class="js-scroll-trigger" href="#education"><svg class="icon" aria-hidden="true"><use href="#icon-book-open-text"/></svg> Education</a></li>
+          <li><a class="js-scroll-trigger" href="#contact"><svg class="icon" aria-hidden="true"><use href="#icon-message-circle-more"/></svg> Contact</a></li>
         </ul>
       </nav>
       <div class="menu-footer">
-        <a class="btn-cv" href="assets/pdf/a_cv-su_yeison-bedoya-lopez_product-design.pdf" download="a_cv-su_yeison-bedoya-lopez_product-design.pdf">
-          <i data-lucide="file-down"></i>
-          <span>Descargar cv</span>
+        <a class="btn-cv" href="assets/pdf/a_resume-su_yeison-bedoya-lopez_product-design.pdf" download="a_resume-su_yeison-bedoya-lopez_product-design.pdf">
+          <svg class="icon" aria-hidden="true"><use href="#icon-file-down"/></svg>
+          <span>Download resume</span>
         </a>
         <div class="mobile-theme-row">
-          <a href="en.html" onclick="localStorage.setItem('language','en')" class="mode-item">
-            <i data-lucide="languages"></i>
-            <span>ESP — English</span>
+          <a href="es.html" onclick="localStorage.setItem('language','es')" class="mode-item">
+            <svg class="icon" aria-hidden="true"><use href="#icon-languages"/></svg>
+            <span>ENG — Español</span>
           </a>
           <button class="mode-item" type="button" onclick="toggleTheme()">
-            <span id="themeIconWrapMobile"><i data-lucide="sun"></i></span>
-            <span id="themeTextMobile">CLARO</span>
+            <span id="themeIconWrapMobile"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg></span>
+            <span id="themeTextMobile">LIGHT</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Full header -->
     <header class="site-header" id="about-top">
       <div class="top-bar">
         <div class="img-profile-wrap">
           <img src="assets/avatar.png" class="img-profile" alt="Yeison Bedoya Lopez" width="161" height="160">
         </div>
         <div class="info">
-          <h1 class="name"><span class="name-word">YEISON</span> <span class="name-word">BEDOYA</span> <span class="name-word">LOPEZ</span></h1>
+          <h1 class="name"><span class="name-word">Yeison</span> <span class="name-word">Bedoya</span> <span class="name-word">Lopez</span></h1>
           <div class="info-bottom">
-            <div class="role">SENIOR PRODUCT DESIGNER - UX UI</div>
+            <div class="role">Senior Product Designer - UX UI</div>
             <div class="loc">
-              <i data-lucide="map-pin-house"></i>
+              <svg class="icon" aria-hidden="true"><use href="#icon-map-pin-house"/></svg>
               <span>Manizales - Colombia</span>
             </div>
             <div class="social">
-              <a href="https://www.linkedin.com/in/yeilpz/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tooltip="LinkedIn">
+              <a href="https://www.linkedin.com/in/yeilpz/" target="_blank" rel="me noopener" aria-label="LinkedIn" data-tooltip="LinkedIn">
                 <span class="social-badge">in</span>
               </a>
-              <a href="https://www.behance.net/yeilpz" target="_blank" rel="noopener" aria-label="Behance" data-tooltip="Behance">
+              <a href="https://www.behance.net/yeilpz" target="_blank" rel="me noopener" aria-label="Behance" data-tooltip="Behance">
                 <span class="social-badge">Be</span>
               </a>
-              <a href="mailto:yeilopez.design@gmail.com?subject=Contacto%20desde%20la%20web" aria-label="Email" data-tooltip="Enviar mensaje">
-                <i data-lucide="mail"></i>
+              <a href="mailto:yeilopez.design@gmail.com?subject=Contact%20from%20website" aria-label="Email" data-tooltip="Send message">
+                <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
               </a>
             </div>
           </div>
@@ -160,142 +239,421 @@
       </div>
     </header>
 
-    <nav class="nav-menu" aria-label="Principal">
+    <nav class="nav-menu" aria-label="Main">
       <ul class="nav-links hide-responsive">
-        <li><a class="nav-link js-scroll-trigger" href="#about"><i data-lucide="coffee"></i> SOBRE MÍ</a></li>
-        <li><a class="nav-link js-scroll-trigger" href="#projects"><i data-lucide="folders"></i> PROYECTOS</a></li>
-        <li><a class="nav-link js-scroll-trigger" href="#experience"><i data-lucide="monitor-check"></i> EXPERIENCIA</a></li>
-        <li><a class="nav-link js-scroll-trigger" href="#education"><i data-lucide="book-open-text"></i> EDUCACIÓN</a></li>
-        <li><a class="nav-link js-scroll-trigger" href="#contact"><i data-lucide="message-circle-more"></i> CONTACTO</a></li>
+        <li><a class="nav-link js-scroll-trigger" href="#about"><svg class="icon" aria-hidden="true"><use href="#icon-coffee"/></svg> ABOUT</a></li>
+        <li><a class="nav-link js-scroll-trigger" href="#projects"><svg class="icon" aria-hidden="true"><use href="#icon-folders"/></svg> PROJECTS</a></li>
+        <li><a class="nav-link js-scroll-trigger" href="#experience"><svg class="icon" aria-hidden="true"><use href="#icon-monitor-check"/></svg> EXPERIENCE</a></li>
+        <li><a class="nav-link js-scroll-trigger" href="#education"><svg class="icon" aria-hidden="true"><use href="#icon-book-open-text"/></svg> EDUCATION</a></li>
+        <li><a class="nav-link js-scroll-trigger" href="#contact"><svg class="icon" aria-hidden="true"><use href="#icon-message-circle-more"/></svg> CONTACT</a></li>
       </ul>
-      <a class="btn-cv" href="assets/pdf/a_cv-su_yeison-bedoya-lopez_product-design.pdf" download="a_cv-su_yeison-bedoya-lopez_product-design.pdf">
-        <i data-lucide="file-down"></i>
-        <span>Descargar cv</span>
+      <a class="btn-cv" href="assets/pdf/a_resume-su_yeison-bedoya-lopez_product-design.pdf" download="a_resume-su_yeison-bedoya-lopez_product-design.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#icon-file-down"/></svg>
+        <span>Download resume</span>
       </a>
     </nav>
 
     <main>
-      <!-- Hero -->
       <section class="hero-section" id="hero">
         <div class="hero-inner">
-          <i data-lucide="sparkles" class="hero-icon"></i>
-          <h2 class="hero-title">Diseño productos digitales con impacto en el negocio y las personas.</h2>
-          <p class="hero-sub">Para ello, <span id="typewriter-text" aria-hidden="true"></span><span class="cursor">|</span></p>
-          <p class="sr-only">Para ello, utilizo la IA y el código para llevar soluciones complejas directamente a producción. Integro estrategia de producto, UX/UI y sistemas de diseño escalables. Colaboro con equipos de negocio e ingeniería para validar hipótesis rápido con métricas. Diseño experiencias interactivas y accesibles con Figma, prototipado y Motion design / Lottie.</p>
+          <svg class="icon hero-icon" aria-hidden="true"><use href="#icon-sparkles"/></svg>
+          <h2 class="hero-title">I design digital products with impact on business and people.</h2>
+          <p class="hero-sub">To achieve this, <span id="typewriter-text" aria-hidden="true"></span><span class="cursor">|</span></p>
+          <p class="sr-only">To achieve this, I leverage AI and code to take complex solutions straight to production. I integrate product strategy, UX/UI, and scalable design systems. I collaborate with business and engineering teams to validate hypotheses quickly with metrics. I craft accessible, interactive experiences with Figma, prototyping, and Motion design / Lottie.</p>
         </div>
       </section>
 
-      <!-- Sobre mí -->
       <section class="content-section" id="about">
         <div class="section-name hsticky">
           <div class="section-label">
-            <i data-lucide="coffee"></i>
-            <span>SOBRE MÍ</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-coffee"/></svg>
+            <h2>About</h2>
           </div>
         </div>
         <div class="section-content">
           <div class="about-grid">
             <div class="about-photo">
-              <img src="assets/avatar-cutout.png" alt="Yeison Bedoya Lopez" width="923" height="1152" loading="lazy" decoding="async">
+              <img src="assets/avatar-cutout.webp" alt="Yeison Bedoya Lopez" width="923" height="1152" loading="lazy" decoding="async">
             </div>
             <div class="about-copy">
-              <h3>Senior Product Designer<br>con más de 8 años en el oficio.</h3>
-              <p>Diseño y construyo productos digitales de punta a punta, integrando estrategia, UX/UI y sistemas de diseño. Utilizo la IA y el código como motor para prototipar, desarrollar y llevar soluciones complejas directamente a producción.</p>
-              <p>Trabajo con equipos de negocio, producto e ingeniería para reducir la distancia entre diseño y desarrollo, validando hipótesis de forma rápida y medible.</p>
+              <h3>Senior Product Designer<br>with 8+ years in the craft.</h3>
+              <p>I'm Yeison Bedoya Lopez. I design and build digital products end to end, integrating strategy, UX/UI, and design systems. I use AI and code as an engine to prototype, develop, and ship complex solutions straight to production.</p>
+              <p>I work with business, product, and engineering teams to close the gap between design and development, validating hypotheses quickly and measurably.</p>
+              <p>Native Spanish · English B2+ · Manizales, Colombia (UTC-5)</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Skills strip -->
-      <div class="skills-strip" aria-label="Habilidades">
+      <div class="skills-strip" aria-label="Skills">
         <div class="skills-strip-inner">
-          <div class="skills-cloud" id="pills-container"></div>
+          <ul class="skills-cloud">
+            <li class="skill-pill">Product Strategy</li>
+            <li class="skill-pill">AI-assisted Development</li>
+            <li class="skill-pill">UX/UI</li>
+            <li class="skill-pill">Claude / Cursor / Codex</li>
+            <li class="skill-pill">MCPs</li>
+            <li class="skill-pill">Agents</li>
+            <li class="skill-pill">Design Thinking</li>
+            <li class="skill-pill">Metrics</li>
+            <li class="skill-pill">User Research</li>
+            <li class="skill-pill">Agile Methodologies</li>
+            <li class="skill-pill">Figma (Expert)</li>
+            <li class="skill-pill">Prototyping</li>
+            <li class="skill-pill">Design Systems</li>
+            <li class="skill-pill">Accessibility (WCAG)</li>
+            <li class="skill-pill">Motion design / Lottie</li>
+            <li class="skill-pill">HTML CSS</li>
+            <li class="skill-pill">Hotjar</li>
+            <li class="skill-pill">Notion</li>
+            <li class="skill-pill">Adobe Suite</li>
+          </ul>
         </div>
       </div>
 
-      <!-- Proyectos -->
       <section class="content-section" id="projects">
         <div class="section-name hsticky">
           <div class="section-label">
-            <i data-lucide="folders"></i>
-            <span>PROYECTOS</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-folders"/></svg>
+            <h2>Projects</h2>
           </div>
         </div>
         <div class="section-content">
           <div class="project-filter-sticky hsticky-filter">
-            <div class="project-filter-tabs" id="project-filter-tabs" role="tablist" aria-label="Filtrar proyectos">
-              <button class="filter-tab active" data-filter="product" role="tab" aria-selected="true">UX / UI / Producto</button>
-              <button class="filter-tab" data-filter="animation" role="tab" aria-selected="false">Gráfico y animaciones</button>
-              <button class="filter-tab" data-filter="all" role="tab" aria-selected="false">Todos</button>
+            <div class="project-filter-tabs" id="project-filter-tabs" role="tablist" aria-label="Filter projects">
+              <button class="filter-tab active" data-filter="product" role="tab" aria-selected="true">UX / UI / Product</button>
+              <button class="filter-tab" data-filter="animation" role="tab" aria-selected="false">Graphic &amp; animation</button>
+              <button class="filter-tab" data-filter="all" role="tab" aria-selected="false">All</button>
             </div>
           </div>
-          <h3 class="projects-heading" id="projects-heading">UX / UI / Producto</h3>
-          <div class="projects-grid" id="project-list"></div>
+          <h3 class="projects-heading" id="projects-heading">UX / UI / Product</h3>
+          <div class="projects-grid" id="project-list">
+            <article class="project-card reveal" data-category="product" data-id="centaurus" style="--i: 0">
+              <a class="project-card-media" href="#centaurus" tabindex="-1" aria-hidden="true">
+                <img src="projects/app-centaurus/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
+              </a>
+              <div class="project-card-body">
+                <div class="project-card-tags"><span>Security Logistics</span> <span>Operational Efficiency</span> <span>Animations</span></div>
+                <h4 class="project-card-title">Centaurus App 2.0</h4>
+                <div class="project-card-metrics">
+                  <div class="project-metric"><span class="project-metric-value">−120h/mo</span> <span class="project-metric-label">saved in chat review &amp; transcription</span></div>
+                  <div class="project-metric"><span class="project-metric-value">+45%</span> <span class="project-metric-label">escort satisfaction (NPS)</span></div>
+                </div>
+                <p class="project-card-desc">Android app for cargo escorts with offline support, automated reporting and Lottie microinteractions. −120h/month in manual review and 98% data accuracy.</p>
+                <a class="project-card-btn" href="#centaurus" aria-label="View project: Centaurus App 2.0">
+                  View project
+                  <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="project-card reveal" data-category="product" data-id="detecta-monitoring-console" style="--i: 1">
+              <a class="project-card-media" href="#detecta-monitoring-console" tabindex="-1" aria-hidden="true">
+                <img src="projects/monitoring/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
+              </a>
+              <div class="project-card-body">
+                <div class="project-card-tags"><span>Control Tower</span> <span>SLA Strategy</span> <span>Product Strategy</span></div>
+                <h4 class="project-card-title">Monitoring Console</h4>
+                <div class="project-card-metrics">
+                  <div class="project-metric"><span class="project-metric-value">25 → 15 min</span> <span class="project-metric-label">average reporting time</span></div>
+                  <div class="project-metric"><span class="project-metric-value">100%</span> <span class="project-metric-label">client SLA compliance</span></div>
+                </div>
+                <p class="project-card-desc">From WhatsApp/Excel to a unified platform with 100% auditable SLA. Average reporting time reduced from 25 to 15 minutes.</p>
+                <a class="project-card-btn" href="#detecta-monitoring-console" aria-label="View project: Monitoring Console">
+                  View project
+                  <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="project-card reveal" data-category="product" data-id="torre-control" style="--i: 2">
+              <a class="project-card-media" href="#torre-control" tabindex="-1" aria-hidden="true">
+                <img src="projects/control-tower/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
+              </a>
+              <div class="project-card-body">
+                <div class="project-card-tags"><span>Security Logistics</span> <span>Operational Efficiency</span> <span>SaaS</span></div>
+                <h4 class="project-card-title">Control Tower</h4>
+                <p class="project-card-desc">Platform that centralizes client operations regardless of their GPS providers, with 300+ unified accounts, sound alerts and exception-based management.</p>
+                <a class="project-card-btn" href="#torre-control" aria-label="View project: Control Tower">
+                  View project
+                  <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="project-card reveal" data-category="product" data-id="ike" style="--i: 3">
+              <a class="project-card-media" href="https://www.behance.net/gallery/157329162/Webapp-Responsive" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="projects/ike/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
+              </a>
+              <div class="project-card-body">
+                <div class="project-card-tags"><span>Digitalization</span> <span>Web App</span> <span>UX/UI</span></div>
+                <h4 class="project-card-title">Iké</h4>
+                <p class="project-card-desc">Webapp that digitized 100% of the service contracting process: from request to confirmation, eliminating all manual management.</p>
+                <a class="project-card-btn" href="https://www.behance.net/gallery/157329162/Webapp-Responsive" target="_blank" rel="noopener" aria-label="View on Behance: Iké">
+                  View on Behance
+                  <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="project-card reveal" data-category="product" data-id="hubbing" style="--i: 4">
+              <a class="project-card-media" href="https://www.behance.net/gallery/198662859/Hubbing-Latam-Web-Platform-and-Mobile-Apps" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="projects/hubbing/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
+              </a>
+              <div class="project-card-body">
+                <div class="project-card-tags"><span>Management System</span> <span>Web Platform</span> <span>Mobile Apps</span></div>
+                <h4 class="project-card-title">Hubbing</h4>
+                <p class="project-card-desc">6 Flutter apps (iOS/Android) + web platform for route, fleet, personnel and quality control management in a centralized ecosystem.</p>
+                <a class="project-card-btn" href="https://www.behance.net/gallery/198662859/Hubbing-Latam-Web-Platform-and-Mobile-Apps" target="_blank" rel="noopener" aria-label="View on Behance: Hubbing">
+                  View on Behance
+                  <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="project-card reveal" data-category="animation" data-id="suitable-1" style="--i: 5">
+              <a class="project-card-media" href="https://www.behance.net/gallery/130881673/Suitable-Business-logistic-process" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="projects/suitable/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
+              </a>
+              <div class="project-card-body">
+                <div class="project-card-tags"><span>Motion Design</span> <span>Lottie</span> <span>After Effects</span></div>
+                <h4 class="project-card-title">Suitable - Logistic process animation</h4>
+                <p class="project-card-desc">Hero animation for Suitable, a startup centralizing restaurant orders from social media and WhatsApp for automatic printing and dispatch.</p>
+                <a class="project-card-btn" href="https://www.behance.net/gallery/130881673/Suitable-Business-logistic-process" target="_blank" rel="noopener" aria-label="View on Behance: Suitable - Logistic process animation">
+                  View on Behance
+                  <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="project-card reveal" data-category="animation" data-id="suitable-2" style="--i: 0">
+              <a class="project-card-media" href="https://www.behance.net/gallery/140125135/Logistic-Process-Part-2-LottieFiles-Animations" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="projects/suitable/4-a.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
+              </a>
+              <div class="project-card-body">
+                <div class="project-card-tags"><span>Motion Design</span> <span>Lottie</span> <span>After Effects</span></div>
+                <h4 class="project-card-title">Suitable - 4 animations</h4>
+                <p class="project-card-desc">4 Lottie animations for key sections: multichannel bot, business metrics, order management &amp; printing, and customer loyalty cards.</p>
+                <a class="project-card-btn" href="https://www.behance.net/gallery/140125135/Logistic-Process-Part-2-LottieFiles-Animations" target="_blank" rel="noopener" aria-label="View on Behance: Suitable - 4 animations">
+                  View on Behance
+                  <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="project-card reveal" data-category="animation" data-id="teatro-argentino" style="--i: 1">
+              <a class="project-card-media" href="https://www.behance.net/gallery/78036325/Identidad-Teatro-Argentino-de-la-Plata" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="projects/ta/hero.webp" alt="" width="1920" height="960" loading="lazy" decoding="async">
+              </a>
+              <div class="project-card-body">
+                <div class="project-card-tags"><span>Branding</span> <span>Visual Identity</span></div>
+                <h4 class="project-card-title">Visual Identity - Teatro Argentino de La Plata</h4>
+                <p class="project-card-desc">Complete visual identity for Teatro Argentino de La Plata, one of the most important lyric theaters in Latin America.</p>
+                <a class="project-card-btn" href="https://www.behance.net/gallery/78036325/Identidad-Teatro-Argentino-de-la-Plata" target="_blank" rel="noopener" aria-label="View on Behance: Visual Identity - Teatro Argentino de La Plata">
+                  View on Behance
+                  <svg class="icon" aria-hidden="true"><use href="#icon-square-arrow-out-up-right"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Experiencia -->
       <section class="content-section" id="experience">
         <div class="section-name hsticky">
           <div class="section-label">
-            <i data-lucide="monitor-check"></i>
-            <span>EXPERIENCIA</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-monitor-check"/></svg>
+            <h2>Experience</h2>
           </div>
         </div>
         <div class="section-content">
-          <h3 class="section-heading">Mi trayectoria</h3>
-          <div class="timeline-container" id="experience-timeline"></div>
+          <h3 class="section-heading">My path</h3>
+          <div class="timeline-container">
+            <article class="timeline-item animate-in" style="--i: 0">
+              <div class="timeline-date"><time datetime="2026-11">Nov 2026</time> - Present</div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="Nov 2026 - Present">
+                  <h4>Fusemachines</h4>
+                  <p class="timeline-role">Senior Product Designer</p>
+                  <p class="timeline-location">Enterprise AI</p>
+                  <ul>
+                    <li>Working on <a class="blue-link" href="https://hirefoundry.ai" target="_blank" rel="noopener">HireFoundry</a>, a product with AI agents that support recruiters in candidate shortlisting and interviews.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="timeline-item animate-in" style="--i: 1">
+              <div class="timeline-date"><time datetime="2024-06">2024</time> - <time datetime="2026-09">2026</time></div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="2024 - 2026">
+                  <h4>Detecta</h4>
+                  <p class="timeline-role">Product Designer</p>
+                  <p class="timeline-location">B2B logistics security · Remote (Mexico)</p>
+                  <ul>
+                    <li>Redesigned the Centaurus 2.0 app (Android) with an offline-first architecture, voice commands, and Lottie micro-interactions, reducing manual review time by over 120 hours per month.</li>
+                    <li>Unified the Monitoring Console with engineering and operations (telemetry, VoIP, and protocols), reducing report time from 25 to 15 minutes with measurable and auditable SLA.</li>
+                    <li>Designed the Control Tower to centralize 300+ GPS accounts and transform monitoring into exception-based management.</li>
+                    <li>Built and extended a design system with tokens and WCAG AA accessibility criteria across the 3 products.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="timeline-item animate-in" style="--i: 2">
+              <div class="timeline-date"><time datetime="2023-02">2023</time> - <time datetime="2024-04">2024</time></div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="2023 - 2024">
+                  <h4>Belog IT</h4>
+                  <p class="timeline-role">Product Designer</p>
+                  <p class="timeline-location">Software factory · Hybrid (Argentina)</p>
+                  <ul>
+                    <li>Designed 1 web platform and 6 management apps in Flutter (iOS and Android) for Hubbing Latam's internal operations.</li>
+                    <li>Built a design system with a shared base and business-line variations to speed up development.</li>
+                    <li>Standardized reusable micro-interaction patterns across 7 products to maintain consistency.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="timeline-item animate-in" style="--i: 3">
+              <div class="timeline-date"><time datetime="2021-05">2021</time> - <time datetime="2022-11">2022</time></div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="2021 - 2022">
+                  <h4>Fiera Studio</h4>
+                  <p class="timeline-role">UX/UI Designer</p>
+                  <p class="timeline-location">Software factory · Hybrid (Argentina)</p>
+                  <ul>
+                    <li>Simplified Iké Asistencia’s digital product processes used by over 2 million users.</li>
+                    <li>Created illustrations for the different products of the web app and animations to highlight user actions and feedback.</li>
+                    <li>Designed DemandCloud from scratch, a B2B SaaS covering onboarding, control panel, scheduling, and reporting.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="timeline-item animate-in" style="--i: 4">
+              <div class="timeline-date"><time datetime="2017-11">2017</time> - <time datetime="2021-05">2021</time></div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="2017 - 2021">
+                  <h4>Educaedu</h4>
+                  <p class="timeline-role">UX/UI Designer</p>
+                  <p class="timeline-location">B2C EdTech · Hybrid (Argentina)</p>
+                  <ul>
+                    <li>Redesigned acquisition pages optimizing content strategy and UI, contributing to a 20% increase in enrollments.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Educación -->
       <section class="content-section" id="education">
         <div class="section-name hsticky">
           <div class="section-label">
-            <i data-lucide="book-open-text"></i>
-            <span>EDUCACIÓN</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-book-open-text"/></svg>
+            <h2>Education</h2>
           </div>
         </div>
         <div class="section-content">
-          <div id="education-timeline"></div>
+          <h3 class="edu-group-header">Higher education</h3>
+          <div class="timeline-container">
+            <article class="timeline-item animate-in" style="--i: 0">
+              <div class="timeline-date"><time datetime="2023">2023</time></div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="2023">
+                  <h4>Master's in Project Management</h4>
+                  <p class="timeline-role">Universidad Tecnológica Nacional (UTN)</p>
+                </div>
+              </div>
+            </article>
+            <article class="timeline-item animate-in" style="--i: 1">
+              <div class="timeline-date"><time datetime="2019">2019</time></div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="2019">
+                  <h4>UX and Accessibility Diploma</h4>
+                  <p class="timeline-role">Universidad Tecnológica Nacional (UTN)</p>
+                </div>
+              </div>
+            </article>
+            <article class="timeline-item animate-in" style="--i: 2">
+              <div class="timeline-date"><time datetime="2012-01">2012</time> - <time datetime="2018-12">2018</time></div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="2012 - 2018">
+                  <h4>Graphic Design Degree</h4>
+                  <p class="timeline-role">Universidad de Buenos Aires (UBA)</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <h3 class="edu-group-header">Latest courses</h3>
+          <div class="timeline-container">
+            <article class="timeline-item animate-in" style="--i: 3">
+              <div class="timeline-date"><time datetime="2026">2026</time></div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="2026">
+                  <h4>AI for Designers</h4>
+                  <p class="timeline-role">Nelson Rodríguez-Peña</p>
+                </div>
+              </div>
+            </article>
+            <article class="timeline-item animate-in" style="--i: 4">
+              <div class="timeline-date"><time datetime="2024">2024</time></div>
+              <div class="timeline-marker"><div class="timeline-dot"></div></div>
+              <div class="timeline-content">
+                <div class="timeline-card" data-date="2024">
+                  <h4>Metrics and Design</h4>
+                  <p class="timeline-role">Sol Mesz</p>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Contacto -->
       <section class="content-section" id="contact">
         <div class="section-name hsticky">
           <div class="section-label">
-            <i data-lucide="message-circle-more"></i>
-            <span>CONTACTO</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-message-circle-more"/></svg>
+            <h2>Contact</h2>
           </div>
         </div>
         <div class="section-content contact-content">
-          <h3 class="contact-title">Hablemos.</h3>
-          <p class="contact-sub">Para algún trabajo o colaboración envíame un mensaje.</p>
-          <a class="btn-primary" href="mailto:yeilopez.design@gmail.com?subject=Contacto%20desde%20la%20web">
-            Enviar mensaje
+          <h3 class="contact-title">Let's talk.</h3>
+          <p class="contact-sub">For a job or collaboration, send me a message.</p>
+          <a class="btn-primary" href="mailto:yeilopez.design@gmail.com?subject=Contact%20from%20website">
+            Send message
           </a>
           <a class="contact-email" href="mailto:yeilopez.design@gmail.com">yeilopez.design@gmail.com</a>
         </div>
       </section>
     </main>
 
-    <div class="settings-bar" aria-label="Idioma y tema">
-      <a class="mode-item" href="en.html" onclick="localStorage.setItem('language','en')" data-tooltip="View in English">
-        <i data-lucide="languages"></i>
-        <span>ESP</span>
+    <!-- Aviso para quien llega con el navegador en español (initLangHint en main.js) -->
+    <div class="lang-hint" id="lang-hint" lang="es" role="region" aria-label="Idioma" hidden>
+      <a href="es.html" hreflang="es" onclick="localStorage.setItem('language','es')">
+        <svg class="icon" aria-hidden="true"><use href="#icon-languages"/></svg>
+        Ver en español
       </a>
-      <button class="mode-item" id="themeToggleBtn" onclick="toggleTheme()" type="button" data-tooltip="Ver en modo oscuro">
-        <span id="themeIconWrap"><i data-lucide="sun"></i></span>
-        <span id="themeText">CLARO</span>
+      <button type="button" id="lang-hint-close" aria-label="Cerrar aviso">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg>
+      </button>
+    </div>
+
+    <div class="settings-bar" aria-label="Language and theme">
+      <a class="mode-item" href="es.html" onclick="localStorage.setItem('language','es')" data-tooltip="Ver en español">
+        <svg class="icon" aria-hidden="true"><use href="#icon-languages"/></svg>
+        <span>ENG</span>
+      </a>
+      <button class="mode-item" id="themeToggleBtn" onclick="toggleTheme()" type="button" data-tooltip="View in dark mode">
+        <span id="themeIconWrap"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg></span>
+        <span id="themeText">LIGHT</span>
       </button>
     </div>
 
     <footer class="site-footer">
       <p class="credits">
-        <i data-lucide="heart" class="heart-icon"></i>
-        <span>Hecho con amor por Yeison Bedoya Lopez</span>
+        <svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>
+        <span>Made with love by Yeison Bedoya Lopez</span>
       </p>
     </footer>
   </div>
@@ -304,8 +662,8 @@
     <div class="modal-content">
       <div class="modal-header">
         <span id="modal-sticky-title" class="modal-sticky-title"></span>
-        <button class="close-x" onclick="closeModal()" aria-label="Cerrar">
-          <i data-lucide="x"></i>
+        <button class="close-x" onclick="closeModal()" aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg>
         </button>
       </div>
       <div id="modal-section-banner" class="modal-section-banner"></div>
@@ -313,101 +671,9 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=4.0"></script>
-  <script src="js/main.js?v=4.7"></script>
+  <script src="js/data.js?v=5.1"></script>
+  <script src="js/main.js?v=5.3"></script>
 
-  <div class="sr-only" aria-hidden="true">
-    <section>
-      <h1>Yeison Bedoya — Senior Product Designer - UX UI</h1>
-      <p>Product builder con IA · Design Systems · SaaS · B2B · B2C</p>
-      <p>Sobre mí: Diseño y construyo productos digitales de punta a punta, integrando estrategia, UX/UI y sistemas de diseño. Para ello, utilizo la IA y el código como un motor clave para prototipar, desarrollar y llevar soluciones complejas directamente a producción. Trabajo en colaboración con equipos de negocio, producto e ingeniería para reducir la distancia entre diseño y desarrollo, validando hipótesis de forma rápida y medible.</p>
-      <h2>Habilidades y herramientas</h2>
-      <p>Estrategia de Producto | Desarrollo asistido por IA | UX/UI | Claude / Cursor / Codex MCPs | Agentes | Design Thinking | Métricas | Investigación de usuarios | Metodologías ágiles | Figma (Experto) | Prototipado | Sistemas de diseño | Accesibilidad (WCAG) | Motion design / Lottie | HTML CSS | Hotjar | Notion | Suite de Adobe</p>
-      <p>Idiomas: Español (nativo) | Inglés B2+</p>
-      <p>Contacto: yeilopez.design@gmail.com — linkedin.com/in/yeilpz — behance.net/yeilpz — yeilopez.github.io/me/ — Manizales, Colombia (UTC-5).</p>
-    </section>
-    <section>
-      <h2>Experiencia Laboral</h2>
-      <article>
-        <h3>DETECTA · Product Designer</h3>
-        <p>B2B logistics security · Remoto (Para México) · Junio 2024 – Septiembre 2026</p>
-        <ul>
-          <li>Rediseñé la app Centaurus 2.0 (Android) con arquitectura offline-first, comandos de voz y microinteracciones con Lottie, reduciendo la carga de revisión manual en más de 120 horas al mes.</li>
-          <li>Unifiqué la Consola de Monitoreo junto a ingeniería y operaciones (telemetría, VoIP y protocolos), reduciendo el tiempo de reporte de 25 a 15 min con SLA medible y auditable.</li>
-          <li>Diseñé la Torre de Control para centralizar 300+ cuentas GPS y transformar el monitoreo en una gestión por excepción.</li>
-          <li>Construí y extendí un sistema de diseño con tokens y criterios de accesibilidad WCAG AA en los 3 productos.</li>
-        </ul>
-      </article>
-      <article>
-        <h3>Belog IT · Product Designer</h3>
-        <p>Software factory · Híbrido (En Argentina) · Febrero 2023 – Abril 2024</p>
-        <ul>
-          <li>Diseñé 1 plataforma web y 6 aplicaciones de gestión en Flutter (iOS y Android) para la gestión interna de Hubbing Latam.</li>
-          <li>Construí un sistema de diseño con base compartida y variaciones por línea de negocio para agilizar los desarrollos.</li>
-          <li>Estandaricé patrones de microinteracciones reutilizables en 7 productos para mantener consistencia.</li>
-        </ul>
-      </article>
-      <article>
-        <h3>Fiera Studio · Diseñador UX/UI</h3>
-        <p>Software factory · Híbrido (En Argentina) · Mayo 2021 – Noviembre 2022</p>
-        <ul>
-          <li>Simplifiqué los procesos de Iké Asistencia con producto digital utilizado por más de 2 millones de usuarios.</li>
-          <li>Creé ilustraciones para los diferentes productos de la webapp y animaciones para remarcar las acciones y feedback de usuario.</li>
-          <li>Diseñé desde cero DemandCloud, un SaaS B2B que abarca incorporación, panel de control, programación y reportes.</li>
-        </ul>
-      </article>
-      <article>
-        <h3>EDUCAEDU · Diseñador UX/UI</h3>
-        <p>B2C EdTech · Híbrido (En Argentina) · Noviembre 2017 – Mayo 2021</p>
-        <ul>
-          <li>Rediseñé páginas de captación optimizando estrategia de contenido y UI, contribuyendo a aumentar las inscripciones un 20%.</li>
-        </ul>
-      </article>
-    </section>
-    <section>
-      <h2>Proyectos Destacados</h2>
-      <article>
-        <h3>App Centaurus 2.0 — Detecta Security</h3>
-        <p>Rol: Senior Product / Motion Designer. Plataforma: App Mobile Android. Cliente: Detecta Security.</p>
-        <p>Rediseño end-to-end de app de custodia física de vehículos. Arquitectura offline-first, comandos de voz hands-free, notificaciones push automáticas, microinteracciones en Lottie, sistema de diseño con modo oscuro y design tokens.</p>
-        <p>Resultados: -120 horas mensuales en revisión manual, 98% efectividad en registro de sucesos, +45% mejora en NPS de custodios.</p>
-      </article>
-      <article>
-        <h3>Consola de Monitoreo — Detecta Security</h3>
-        <p>Rol: Lead Product Designer. Plataforma: Web Desktop SaaS. Cliente: Detecta Security.</p>
-        <p>Rediseño del centro de control operativo de seguridad logística. Reemplazó ecosistema fragmentado (WhatsApp + Excel) por plataforma unificada con telemetría, VoIP, protocolos de emergencia automatizados y portal de cliente. Reducción del tiempo de reporte de 25 a 15 min con SLA 100% medible y auditable.</p>
-      </article>
-      <article>
-        <h3>Torre de Control — Detecta Security</h3>
-        <p>Rol: Lead Product Designer. Plataforma: Web Desktop SaaS. Cliente: Detecta Security.</p>
-        <p>Hub centralizador agnóstico que unifica APIs de rastreo de múltiples proveedores GPS (300+ cuentas centralizadas). Gestión por excepción, detección de incidentes 80% más rápida.</p>
-      </article>
-    </section>
-    <section>
-      <h2>Educación</h2>
-      <article>
-        <h3>Universidad Tecnológica Nacional (UTN) — Posgrado en Gestión de Proyectos</h3>
-        <p>Enero 2023 – Diciembre 2023 · Argentina</p>
-      </article>
-      <article>
-        <h3>Universidad Tecnológica Nacional (UTN) — Diplomado en UX y Accesibilidad</h3>
-        <p>Enero 2019 – Diciembre 2019 · Argentina</p>
-      </article>
-      <article>
-        <h3>Universidad de Buenos Aires (UBA) — Licenciatura en Diseño Gráfico</h3>
-        <p>Enero 2012 – Diciembre 2018 · Argentina</p>
-      </article>
-      <h3>Cursos Recientes</h3>
-      <article>
-        <h4>Nelson Rodríguez-Peña — IA para Diseñadores</h4>
-        <p>2026</p>
-      </article>
-      <article>
-        <h4>Sol Mesz — Métricas y Diseño</h4>
-        <p>2024</p>
-      </article>
-    </section>
-  </div>
 </body>
 
 </html>

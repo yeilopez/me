@@ -1,10 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    initLangHint();
     initTypewriter();
-    initPills();
-    renderProjects();
-    renderExperience();
-    renderEducation();
+    initSkillsMarquee();
     initProjectFilter();
     initScrollNav();
     initMobileMenu();
@@ -12,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initNameFit();
     initReveal();
     handleRouting();
-    refreshIcons();
 
     const modal = document.getElementById('project-modal');
     if (modal) {
@@ -23,19 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('popstate', handleRouting);
-
-function refreshIcons() {
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-    }
-    // Ensure heart stays themed after Lucide replaces the <i>
-    document.querySelectorAll('.credits svg').forEach(svg => {
-        svg.classList.add('heart-icon');
-        svg.style.color = '';
-        svg.style.stroke = '';
-        svg.style.fill = 'none';
-    });
-}
 
 /** Oculta palabras del nombre de la topbar de atrás hacia adelante si no caben */
 function initNameFit() {
@@ -91,7 +75,7 @@ function handleRouting() {
         return;
     }
 
-    openProject(hash, true);
+    openProject(hash);
 }
 
 function scrollToId(id) {
@@ -212,48 +196,18 @@ const TRANSLATIONS = {
             "mantengo la flexibilidad para iterar y ajustar el rumbo.",
             "diseño micro-interacciones que elevan la experiencia."
         ],
-        pills: [
-            "Estrategia de Producto",
-            "Desarrollo asistido por IA",
-            "UX/UI",
-            "Claude / Cursor / Codex",
-            "MCPs",
-            "Agentes",
-            "Design Thinking",
-            "Métricas",
-            "Investigación de usuarios",
-            "Metodologías ágiles",
-            "Figma (Experto)",
-            "Prototipado",
-            "Sistemas de diseño",
-            "Accesibilidad (WCAG)",
-            "Motion design / Lottie",
-            "HTML CSS",
-            "Hotjar",
-            "Notion",
-            "Suite de Adobe"
-        ],
         categories: {
             product: 'UX / UI / Producto',
             animation: 'Gráfico y animaciones',
             all: 'Todos'
         },
         ui: {
-            viewProject: "Ver proyecto",
-            viewBehance: "Ver en Behance",
-            inConstruction: "En construcción",
-            featuredProject: "PROYECTO DESTACADO",
-            section: "SECCIÓN",
             role: "Mi Rol",
             client: "Cliente / App",
             platform: "Plataforma",
             focus: "Enfoque Estratégico",
             challenge: "Desafío / Contexto",
             solution: "Solución UX/UI",
-            exp: "Experiencia",
-            edu: "Educación",
-            eduSuperior: "Estudios superiores",
-            eduCursos: "Últimos cursos",
             themeLight: "Ver en modo claro",
             themeDark: "Ver en modo oscuro",
             toggleDark: "OSCURO",
@@ -269,48 +223,18 @@ const TRANSLATIONS = {
             "I maintain the flexibility to iterate and adjust course.",
             "I design micro-interactions that elevate the experience."
         ],
-        pills: [
-            "Product Strategy",
-            "AI-assisted Development",
-            "UX/UI",
-            "Claude / Cursor / Codex",
-            "MCPs",
-            "Agents",
-            "Design Thinking",
-            "Metrics",
-            "User Research",
-            "Agile Methodologies",
-            "Figma (Expert)",
-            "Prototyping",
-            "Design Systems",
-            "Accessibility (WCAG)",
-            "Motion design / Lottie",
-            "HTML CSS",
-            "Hotjar",
-            "Notion",
-            "Adobe Suite"
-        ],
         categories: {
             product: 'UX / UI / Product',
             animation: 'Graphic & animation',
             all: 'All'
         },
         ui: {
-            viewProject: "View project",
-            viewBehance: "View on Behance",
-            inConstruction: "Under construction",
-            featuredProject: "FEATURED PROJECT",
-            section: "SECTION",
             role: "My Role",
             client: "Client / App",
             platform: "Platform",
             focus: "Strategic Focus",
             challenge: "Challenge / Context",
             solution: "UX/UI Solution",
-            exp: "Experience",
-            edu: "Education",
-            eduSuperior: "Higher education",
-            eduCursos: "Latest courses",
             themeLight: "View in light mode",
             themeDark: "View in dark mode",
             toggleDark: "DARK",
@@ -322,6 +246,19 @@ const TRANSLATIONS = {
 
 const T = TRANSLATIONS[LANG] || TRANSLATIONS.es;
 // DB comes from data.js
+
+/** En la página en inglés, sugiere la versión en español si el navegador está en español */
+function initLangHint() {
+    const hint = document.getElementById('lang-hint');
+    if (!hint || !/^es\b/i.test(navigator.language || '')) return;
+    if (localStorage.getItem('language') || localStorage.getItem('langHintClosed')) return;
+
+    hint.hidden = false;
+    document.getElementById('lang-hint-close').addEventListener('click', () => {
+        hint.hidden = true;
+        localStorage.setItem('langHintClosed', '1');
+    });
+}
 
 function initTypewriter() {
     const textElement = document.getElementById('typewriter-text');
@@ -359,83 +296,15 @@ function initTypewriter() {
     setTimeout(type, 400);
 }
 
-function initPills() {
-    const container = document.getElementById('pills-container');
-    if (!container) return;
-    container.innerHTML = '';
-    T.pills.forEach(text => {
-        const span = document.createElement('span');
-        span.className = 'skill-pill';
-        span.textContent = text;
-        container.appendChild(span);
-    });
-}
-
-function renderProjects() {
-    const list = document.getElementById('project-list');
+/** Duplica la lista de habilidades para que la cinta (CSS) se repita sin cortes */
+function initSkillsMarquee() {
+    const list = document.querySelector('.skills-cloud');
     if (!list) return;
-    list.innerHTML = '';
 
-    DB.projects.forEach((p, idx) => {
-        const card = document.createElement('article');
-        card.className = 'project-card reveal';
-        card.style.setProperty('--i', String(idx % 6));
-        card.dataset.category = p.category;
-        card.dataset.id = p.id;
-
-        const tags = (p.tags || []).slice(0, 3)
-            .map(t => `<span>${t}</span>`)
-            .join('');
-
-        const metrics = (p.metrics || []).slice(0, 2)
-            .map(m => `<div class="project-metric"><span class="project-metric-value">${m.value}</span><span class="project-metric-label">${m.label}</span></div>`)
-            .join('');
-        const metricsHtml = metrics
-            ? `<div class="project-card-metrics">${metrics}</div>`
-            : '';
-
-        let actionAttrs = `type="button" onclick="openProject('${p.id}')"`;
-        let actionTag = 'button';
-        let label = T.ui.viewProject;
-        const isBehance = Boolean(p.externalLink && !p.sections);
-
-        if (p.isConstruction) {
-            actionAttrs = `type="button" disabled`;
-            label = T.ui.inConstruction;
-        } else if (isBehance) {
-            actionTag = 'a';
-            actionAttrs = `href="${p.externalLink}" target="_blank" rel="noopener noreferrer"`;
-            label = T.ui.viewBehance;
-        } else if (p.externalLink && p.sections) {
-            actionAttrs = `type="button" onclick="openProject('${p.id}')"`;
-        }
-
-        const mediaClick = p.isConstruction
-            ? ''
-            : isBehance
-                ? `onclick="window.open('${p.externalLink}','_blank','noopener,noreferrer')"`
-                : `onclick="openProject('${p.id}')"`;
-
-        card.innerHTML = `
-            <div class="project-card-media" ${mediaClick} style="cursor:${p.isConstruction ? 'default' : 'pointer'}">
-                <img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async" onerror="this.style.display='none'">
-            </div>
-            <div class="project-card-body">
-                <div class="project-card-tags">${tags}</div>
-                <h4 class="project-card-title">${p.title}</h4>
-                ${metricsHtml}
-                <p class="project-card-desc">${p.tagline}</p>
-                <${actionTag} class="project-card-btn" ${actionAttrs}>
-                    ${label}
-                    <i data-lucide="square-arrow-out-up-right"></i>
-                </${actionTag}>
-            </div>
-        `;
-
-        list.appendChild(card);
-    });
-
-    refreshIcons();
+    const copy = list.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    list.after(copy);
+    list.closest('.skills-strip').classList.add('is-moving');
 }
 
 function initProjectFilter() {
@@ -516,69 +385,6 @@ function initReveal() {
     }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
 
     nodes.forEach(el => io.observe(el));
-}
-
-function renderExperience() {
-    const container = document.getElementById('experience-timeline');
-    if (!container) return;
-
-    container.innerHTML = (DB.experience || []).map((item, idx) => `
-        <div class="timeline-item animate-in" style="--i: ${idx}">
-            <div class="timeline-date">${item.period}</div>
-            <div class="timeline-marker">
-                <div class="timeline-dot"></div>
-            </div>
-            <div class="timeline-content">
-                <div class="timeline-card">
-                    <div class="timeline-date-mobile">${item.period}</div>
-                    <h4>${item.company}</h4>
-                    <p class="timeline-role">${item.role}</p>
-                    ${item.location ? `<p class="timeline-location">${item.location}</p>` : ''}
-                    ${item.description ? `<ul>${item.description.map(d => `<li>${d}</li>`).join('')}</ul>` : ''}
-                </div>
-            </div>
-        </div>
-    `).join('');
-}
-
-function renderEducation() {
-    const container = document.getElementById('education-timeline');
-    if (!container) return;
-
-    const superior = (DB.education || []).filter(e => e.type === 'superior');
-    const cursos = (DB.education || []).filter(e => e.type === 'curso');
-    let globalIndex = 0;
-
-    const renderGroup = (title, items) => {
-        if (!items.length) return '';
-        return `
-            <div class="group-section">
-                <h3 class="edu-group-header">${title}</h3>
-                <div class="timeline-container">
-                    ${items.map(item => {
-                        const html = `
-                            <div class="timeline-item animate-in" style="--i: ${globalIndex}">
-                                <div class="timeline-date">${item.year}</div>
-                                <div class="timeline-marker">
-                                    <div class="timeline-dot"></div>
-                                </div>
-                                <div class="timeline-content">
-                                    <div class="timeline-card">
-                                        <div class="timeline-date-mobile">${item.year}</div>
-                                        <h4>${item.degree}</h4>
-                                        <p class="timeline-role">${item.institution}</p>
-                                    </div>
-                                </div>
-                            </div>`;
-                        globalIndex++;
-                        return html;
-                    }).join('')}
-                </div>
-            </div>
-        `;
-    };
-
-    container.innerHTML = renderGroup(T.ui.eduSuperior, superior) + renderGroup(T.ui.eduCursos, cursos);
 }
 
 function syncStickyOffsets() {
@@ -701,22 +507,29 @@ function initSmoothScroll() {
     });
 }
 
-function openProject(id, fromRouting = false) {
+const LOTTIE_PLAYER = 'https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js';
+
+/** El reproductor de Lottie solo se descarga al abrir un proyecto que lo usa */
+function loadLottiePlayer() {
+    if (document.querySelector(`script[src="${LOTTIE_PLAYER}"]`)) return;
+    const script = document.createElement('script');
+    script.src = LOTTIE_PLAYER;
+    document.head.appendChild(script);
+}
+
+function icon(name) {
+    return `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
+}
+
+/** Los proyectos se abren por hash (#id): lo llama handleRouting */
+function openProject(id) {
     const p = DB.projects.find(x => x.id === id);
     if (!p) {
-        if (fromRouting) closeModal(true);
+        closeModal(true);
         return;
     }
 
-    // External-only projects without case study sections
-    if (p.externalLink && !p.sections) {
-        window.open(p.externalLink, '_blank');
-        return;
-    }
-
-    if (!fromRouting) {
-        window.history.pushState(null, null, `#${id}`);
-    }
+    if (p.sections.some(sec => sec.lotties)) loadLottiePlayer();
 
     const body = document.getElementById('modal-body');
     const stickyTitle = document.getElementById('modal-sticky-title');
@@ -731,11 +544,6 @@ function openProject(id, fromRouting = false) {
     }
 
     attachModalScrollBehavior(body, modalHeader, sectionBanner);
-
-    if (window.modalObserver) {
-        window.modalObserver.disconnect();
-        window.modalObserver = null;
-    }
 
     let metaHTML = '';
     if (p.details) {
@@ -762,12 +570,12 @@ function openProject(id, fromRouting = false) {
     }
 
     body.innerHTML = `
-        <h2 style="font-size:36px; margin:10px 0; line-height:1.2; padding-top:5px; font-family:'EB Garamond', Georgia, serif;">${p.title}</h2>
+        <h2 class="modal-title">${p.title}</h2>
         <div style="margin-bottom:20px;">${(p.tags || []).map(t => `<span class="pill-modal">${t}</span>`).join('')}</div>
 
         <div class="modal-hero-split">
             <div class="hero-img-box">
-                <img src="${p.image}" onerror="this.style.display='none'">
+                <img src="${p.image}" alt="${p.title}" onerror="this.style.display='none'">
             </div>
             <div class="hero-info-box">
                 <div class="info-block">
@@ -812,29 +620,29 @@ function openProject(id, fromRouting = false) {
         </div>
 
         ${(() => {
-            const internalProjects = DB.projects.filter(proj => proj.sections && !proj.isConstruction);
-            const currentIndex = internalProjects.findIndex(proj => proj.id === id);
-            if (currentIndex !== -1 && internalProjects.length > 1) {
-                const nextIndex = (currentIndex + 1) % internalProjects.length;
-                const nextProject = internalProjects[nextIndex];
+            const currentIndex = DB.projects.findIndex(proj => proj.id === id);
+            if (currentIndex !== -1 && DB.projects.length > 1) {
+                const nextIndex = (currentIndex + 1) % DB.projects.length;
+                const nextProject = DB.projects[nextIndex];
+                const nextTagline = document.querySelector(`.project-card[data-id="${nextProject.id}"] .project-card-desc`)?.innerHTML || '';
                 return `
                     <div class="modal-next-project-wrapper">
                         <hr class="modal-divider">
-                        <div class="modal-next-project-card" onclick="openProject('${nextProject.id}')">
+                        <a class="modal-next-project-card" href="#${nextProject.id}">
                             <div class="next-project-content">
                                 <span class="next-project-pre">${T.ui.nextProject}</span>
                                 <h3 class="next-project-title">${nextProject.title}</h3>
-                                <p class="next-project-tagline">${nextProject.tagline}</p>
+                                <p class="next-project-tagline">${nextTagline}</p>
                             </div>
                             <div class="next-project-media">
                                 <div class="next-project-image">
                                     <img src="${nextProject.image}" alt="${nextProject.title}" onerror="this.style.display='none'">
                                 </div>
                                 <div class="next-project-arrow">
-                                    <i data-lucide="arrow-right"></i>
+                                    ${icon('arrow-right')}
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
                 `;
             }
@@ -842,11 +650,11 @@ function openProject(id, fromRouting = false) {
         })()}
     `;
 
+    body.scrollTop = 0;
+
     const modal = document.getElementById('project-modal');
-    modal.classList.remove('modal-small');
     modal.classList.add('active');
     document.body.classList.add('modal-open');
-    refreshIcons();
 }
 
 function attachModalScrollBehavior(scrollContainer, modalHeader, sectionBanner) {
@@ -884,7 +692,6 @@ function attachModalScrollBehavior(scrollContainer, modalHeader, sectionBanner) 
 }
 
 function closeModal(fromRouting = false) {
-    if (window.modalObserver) window.modalObserver.disconnect();
     const sectionBanner = document.getElementById('modal-section-banner');
     if (sectionBanner) sectionBanner.classList.remove('visible');
 
@@ -904,32 +711,19 @@ function closeModal(fromRouting = false) {
 }
 
 function setThemeIcon(isDark) {
-    const wrap = document.getElementById('themeIconWrap');
-    const textEl = document.getElementById('themeText');
-    const btn = document.getElementById('themeToggleBtn');
-    if (wrap) wrap.innerHTML = `<i data-lucide="${isDark ? 'moon' : 'sun'}"></i>`;
-    if (textEl) textEl.textContent = isDark ? T.ui.toggleDark : T.ui.toggleLight;
-    if (btn) btn.setAttribute('data-tooltip', isDark ? T.ui.themeLight : T.ui.themeDark);
-
-    const wrapMobile = document.getElementById('themeIconWrapMobile');
-    const textMobile = document.getElementById('themeTextMobile');
-    if (wrapMobile) wrapMobile.innerHTML = `<i data-lucide="${isDark ? 'moon' : 'sun'}"></i>`;
-    if (textMobile) textMobile.textContent = isDark ? T.ui.toggleDark : T.ui.toggleLight;
-
-    refreshIcons();
+    ['', 'Mobile'].forEach(suffix => {
+        const use = document.querySelector(`#themeIconWrap${suffix} use`);
+        const text = document.getElementById(`themeText${suffix}`);
+        if (use) use.setAttribute('href', `#icon-${isDark ? 'moon' : 'sun'}`);
+        if (text) text.textContent = isDark ? T.ui.toggleDark : T.ui.toggleLight;
+    });
+    document.getElementById('themeToggleBtn')
+        ?.setAttribute('data-tooltip', isDark ? T.ui.themeLight : T.ui.themeDark);
 }
 
+/** La clase .dark ya la puso el script del <head>; aquí solo se sincroniza el botón */
 function initTheme() {
-    const stored = localStorage.getItem('theme');
-    let isDark;
-    if (stored === 'dark' || stored === 'light') {
-        isDark = stored === 'dark';
-    } else {
-        isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    if (isDark) document.documentElement.classList.add('dark');
-    else document.documentElement.classList.remove('dark');
-    setThemeIcon(isDark);
+    setThemeIcon(document.documentElement.classList.contains('dark'));
 }
 
 function toggleTheme() {
