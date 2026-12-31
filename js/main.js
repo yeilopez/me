@@ -193,6 +193,7 @@ const TRANSLATIONS = {
     es: {
         typewriter: [
             "utilizo una visión integral, de la estrategia al código.",
+            "diseño directamente en código prototipos fieles al producto final.",
             "uso la IA para clarificar datos y agilizar entregas en producción.",
             "me baso en métricas que validan cada decisión.",
             "mantengo la flexibilidad para iterar y ajustar el rumbo.",
@@ -220,6 +221,7 @@ const TRANSLATIONS = {
     en: {
         typewriter: [
             "I apply a holistic vision, from strategy to code.",
+            "I design directly in code, so prototypes match the final product.",
             "I use AI to clarify data and accelerate production deliveries.",
             "I rely on metrics that validate every decision.",
             "I maintain the flexibility to iterate and adjust course.",

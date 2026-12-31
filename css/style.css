@@ -159,7 +159,8 @@ body {
 }
 
 .dark body {
-    background: var(--surface);
+    /* versión nocturna del fondo menta: azul arriba, menta abajo; se ve a los lados de .site */
+    background: #1D2629 linear-gradient(to top, #1B332E, #1C2838) fixed;
 }
 
 body.modal-open {
